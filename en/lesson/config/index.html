@@ -3,29 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ConfigMaps, Secrets and SecurityContext — Kubernetes Visual</title>
+<title>ConfigMaps, Secrets and SecurityContext — Ops Academy · Kubernetes</title>
 <meta name="description" content="Taking settings and passwords out of the image, and running containers with as little power as possible. Lesson from the visual, interactive Kubernetes course.">
-<meta name="author" content="André Luiz">
-<link rel="canonical" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/config/">
-<link rel="icon" href="https://andrentfs.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/config/">
-<link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/config/">
-<link rel="alternate" hreflang="x-default" href="https://andrentfs.github.io/kubernetes-visual/">
+<meta name="author" content="Ops Academy">
+<link rel="canonical" href="https://fosainversa.github.io/kubernetes-visual/en/lesson/config/">
+<link rel="icon" href="https://fosainversa.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="pt-BR" href="https://fosainversa.github.io/kubernetes-visual/licao/config/">
+<link rel="alternate" hreflang="en" href="https://fosainversa.github.io/kubernetes-visual/en/lesson/config/">
+<link rel="alternate" hreflang="es" href="https://fosainversa.github.io/kubernetes-visual/es/leccion/config/">
+<link rel="alternate" hreflang="x-default" href="https://fosainversa.github.io/kubernetes-visual/">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="Kubernetes Visual">
+<meta property="og:site_name" content="Ops Academy">
 <meta property="og:title" content="ConfigMaps, Secrets and SecurityContext">
 <meta property="og:description" content="Taking settings and passwords out of the image, and running containers with as little power as possible.">
-<meta property="og:url" content="https://andrentfs.github.io/kubernetes-visual/en/lesson/config/">
-<meta property="og:image" content="https://andrentfs.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:url" content="https://fosainversa.github.io/kubernetes-visual/en/lesson/config/">
+<meta property="og:image" content="https://fosainversa.github.io/kubernetes-visual/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ConfigMaps, Secrets and SecurityContext">
 <meta name="twitter:description" content="Taking settings and passwords out of the image, and running containers with as little power as possible.">
-<meta name="twitter:image" content="https://andrentfs.github.io/kubernetes-visual/assets/og-image.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"ConfigMaps, Secrets and SecurityContext","description":"Taking settings and passwords out of the image, and running containers with as little power as possible.","url":"https://andrentfs.github.io/kubernetes-visual/en/lesson/config/","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT12M","educationalLevel":"Intermediate","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://andrentfs.github.io/kubernetes-visual/"}}</script>
+<meta name="twitter:image" content="https://fosainversa.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"ConfigMaps, Secrets and SecurityContext","description":"Taking settings and passwords out of the image, and running containers with as little power as possible.","url":"https://fosainversa.github.io/kubernetes-visual/en/lesson/config/","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT12M","educationalLevel":"Intermediate","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Ops Academy · Kubernetes","url":"https://fosainversa.github.io/kubernetes-visual/"}}</script>
 <style>
 body{margin:0;background:#f3ede4;color:#211e1b;font:16px/1.6 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
 main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
@@ -38,12 +40,12 @@ h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#4a433c}
 .nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
 pre{background:#211e1b;color:#f3ede4;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
 table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d9cfc2;padding:.3rem .5rem;text-align:left}
-nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#6b6259}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}p.attr{margin-top:2rem;font-size:.8rem;color:#6b6259}p.attr a{color:inherit}small{color:#6b6259}
 </style>
 </head>
 <body>
 <main>
-<p class="bc"><a href="../../../?lang=en">Kubernetes Visual</a> / Running apps · <a href="../../../licao/config/" hreflang="pt-BR">Versão em português</a></p>
+<p class="bc"><a href="../../../?lang=en">Ops Academy · Kubernetes</a> / Running apps · <a href="../../../licao/config/" hreflang="pt-BR">Versão em português</a> · <a href="../../../es/leccion/config/" hreflang="es">Versión en español</a></p>
 <h1>ConfigMaps, Secrets and SecurityContext</h1>
 <p class="lede">Taking settings and passwords out of the image, and running containers with as little power as possible.</p>
 <p class="chips"><span>12 min</span><span>Intermediate</span><span>11 steps</span></p>
@@ -105,6 +107,7 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <table><thead><tr><th>Resource</th><th>What for</th></tr></thead><tbody><tr><td>ConfigMap</td><td>Ordinary settings</td></tr><tr><td>Secret</td><td>Passwords, tokens, certificates</td></tr><tr><td>securityContext</td><td>User, permissions, disk</td></tr><tr><td>Pod Security</td><td>Rules per namespace</td></tr></tbody></table></section>
 <a class="cta" href="../../../?lang=en#config-1">▶ Open the interactive lesson</a>
 <nav class="pn"><a href="../../../en/lesson/workloads/" rel="prev">Previous lesson: Workloads: DaemonSet, StatefulSet, Job and more</a><a href="../../../en/lesson/storage/" rel="next">Next lesson: Storage: volumes, PV, PVC and StorageClass</a></nav>
+<p class="attr">Lessons based on <a href="https://github.com/andrentfs/kubernetes-visual">Kubernetes Visual</a> by André Luiz (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
 </main>
 </body>
 </html>

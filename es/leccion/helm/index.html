@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Helm y Kustomize — Ops Academy · Kubernetes</title>
+<meta name="description" content="Instalar y reutilizar aplicaciones completas sin copiar YAML para cada entorno. Lección del curso visual e interactivo de Kubernetes.">
+<meta name="author" content="Ops Academy">
+<link rel="canonical" href="https://fosainversa.github.io/kubernetes-visual/es/leccion/helm/">
+<link rel="icon" href="https://fosainversa.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="pt-BR" href="https://fosainversa.github.io/kubernetes-visual/licao/helm/">
+<link rel="alternate" hreflang="en" href="https://fosainversa.github.io/kubernetes-visual/en/lesson/helm/">
+<link rel="alternate" hreflang="es" href="https://fosainversa.github.io/kubernetes-visual/es/leccion/helm/">
+<link rel="alternate" hreflang="x-default" href="https://fosainversa.github.io/kubernetes-visual/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ops Academy">
+<meta property="og:title" content="Helm y Kustomize">
+<meta property="og:description" content="Instalar y reutilizar aplicaciones completas sin copiar YAML para cada entorno.">
+<meta property="og:url" content="https://fosainversa.github.io/kubernetes-visual/es/leccion/helm/">
+<meta property="og:image" content="https://fosainversa.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Helm y Kustomize">
+<meta name="twitter:description" content="Instalar y reutilizar aplicaciones completas sin copiar YAML para cada entorno.">
+<meta name="twitter:image" content="https://fosainversa.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Helm y Kustomize","description":"Instalar y reutilizar aplicaciones completas sin copiar YAML para cada entorno.","url":"https://fosainversa.github.io/kubernetes-visual/es/leccion/helm/","inLanguage":"es","isAccessibleForFree":true,"timeRequired":"PT13M","educationalLevel":"Intermedio","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Ops Academy · Kubernetes","url":"https://fosainversa.github.io/kubernetes-visual/"}}</script>
+<style>
+body{margin:0;background:#f3ede4;color:#211e1b;font:16px/1.6 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#6b6259}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#4a433c}
+.chips span{display:inline-block;border:1.5px solid #211e1b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#fffaf3}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#cfe7b9;color:#211e1b;border:2px solid #211e1b;border-radius:10px;box-shadow:3px 3px 0 #211e1b;text-decoration:none;font-weight:700}
+.st{background:#fffaf3;border:1.5px solid #d9cfc2;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#6b6259;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#211e1b;color:#f3ede4;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d9cfc2;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}p.attr{margin-top:2rem;font-size:.8rem;color:#6b6259}p.attr a{color:inherit}small{color:#6b6259}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=es">Ops Academy · Kubernetes</a> / Operación · <a href="../../../licao/helm/" hreflang="pt-BR">Versão em português</a> · <a href="../../../en/lesson/helm/" hreflang="en">English version</a></p>
+<h1>Helm y Kustomize</h1>
+<p class="lede">Instalar y reutilizar aplicaciones completas sin copiar YAML para cada entorno.</p>
+<p class="chips"><span>13 min</span><span>Intermedio</span><span>10 pasos</span></p>
+<a class="cta" href="../../../?lang=es#helm-1">▶ Abrir la lección interactiva</a>
+<p><small>Esta es la versión en texto. La lección interactiva tiene el diagrama animado de cada paso.</small></p>
+<h2>Vas a aprender</h2>
+<ul><li>Entender el problema de copiar YAML</li><li>Instalar un chart con Helm</li><li>Personalizar con values</li><li>Actualizar y volver atrás con Helm</li><li>Construir una base y overlays con Kustomize</li></ul>
+<h2>Paso a paso</h2>
+<section class="st"><h3><span>Paso 1 · Problema</span>Un YAML por entorno</h3>
+<p>La tienda tiene dev, staging y producción. El equipo mantiene tres copias de los manifiestos, cambiando a mano el número de réplicas, la imagen y el dominio.</p>
+<p>Una corrección hecha en producción y olvidada en dev es solo cuestión de tiempo. E instalar algo ya hecho, como un NGINX completo, significaría escribir decenas de archivos.</p>
+<p class="nt warn"><b>Atención:</b> El YAML copiado es deuda: cada cambio hay que repetirlo en todas partes.</p></section>
+<section class="st"><h3><span>Paso 2 · Concepto</span>Helm: el gestor de paquetes</h3>
+<p>Helm empaqueta una aplicación en un chart: plantillas YAML (templates/) con variables y un archivo values.yaml con los valores por defecto.</p>
+<p>Los charts viven en repositorios, como los paquetes de un sistema operativo. helm repo add registra un repositorio y helm search repo encuentra charts.</p>
+<p class="nt key"><b>Idea clave:</b> El chart es la receta; una release es cada instalación de esa receta en el clúster, con su propio nombre.</p></section>
+<section class="st"><h3><span>Paso 3 · Solución</span>helm install</h3>
+<p>helm install loja bitnami/nginx -n loja instala el chart con el nombre de release «loja». Helm genera el YAML, lo aplica al clúster y guarda la revisión 1.</p>
+<p>helm list -A muestra todas las releases de todos los namespaces, con la versión del chart y el estado.</p>
+
+<pre><code>helm install loja bitnami/nginx -n loja --create-namespace</code></pre></section>
+<section class="st"><h3><span>Paso 4 · Concepto</span>Personalizar con values</h3>
+<p>Cambias los valores por defecto sin tocar el chart: --set replicaCount=3 en la línea de comandos, o -f values-prod.yaml con varios valores juntos.</p>
+<p>helm show values bitnami/nginx lista todos los valores que acepta el chart.</p>
+<p class="nt good"><b>Bueno saberlo:</b> Un archivo de values por entorno sustituye a las tres copias de YAML: el chart sigue siendo el mismo.</p>
+<pre><code>helm upgrade loja bitnami/nginx --set replicaCount=3 -f values-prod.yaml</code></pre></section>
+<section class="st"><h3><span>Paso 5 · Concepto</span>helm upgrade y rollback</h3>
+<p>helm upgrade aplica valores nuevos o una versión nueva del chart y crea una revisión nueva. helm history muestra todas las revisiones.</p>
+<p>¿Salió mal? helm rollback loja 1 vuelve a la revisión 1. Helm vuelve a aplicar lo que había en esa revisión.</p>
+
+<pre><code>helm history loja &amp;&amp; helm rollback loja 1</code></pre></section>
+<section class="st"><h3><span>Paso 6 · Concepto</span>Mirar antes de aplicar</h3>
+<p>helm template genera el YAML sin instalar nada. Perfecto para revisarlo o guardarlo en un archivo.</p>
+<p>helm uninstall loja elimina todo lo que creó la release. --dry-run muestra lo que harían install o upgrade.</p>
+
+<pre><code>helm template loja bitnami/nginx &gt; out.yaml</code></pre></section>
+<section class="st"><h3><span>Paso 7 · Concepto</span>Kustomize: base y overlays</h3>
+<p>Kustomize va por otro camino: sin plantillas. Escribes YAML normal en una carpeta base/ y creas overlays/ para cada entorno, describiendo solo las diferencias.</p>
+<p>Ya viene integrado en kubectl: no hay nada que instalar.</p>
+<p class="nt key"><b>Idea clave:</b> Helm usa variables en plantillas. Kustomize aplica ajustes encima de YAML normal.</p></section>
+<section class="st"><h3><span>Paso 8 · Concepto</span>El archivo kustomization.yaml</h3>
+<p>Cada carpeta tiene un kustomization.yaml. En la base, lista los archivos (resources). En el overlay, apunta a la base y añade ajustes.</p>
+<p>Ajustes habituales: namePrefix (prod-), namespace, images (cambiar el tag de la imagen), replicas y patches (trozos de YAML que sobrescriben campos).</p>
+</section>
+<section class="st"><h3><span>Paso 9 · Solución</span>kubectl apply -k</h3>
+<p>kubectl apply -k overlays/prod junta la base con los ajustes del overlay y lo aplica al clúster. kubectl kustomize overlays/prod solo muestra el resultado.</p>
+<p>Los pods de producción reciben el prefijo prod- y la imagen y el número de réplicas definidos en el overlay.</p>
+
+<pre><code>kubectl apply -k overlays/prod</code></pre></section>
+<section class="st"><h3><span>Paso 10 · Resumen</span>Resumen: ¿Helm o Kustomize?</h3>
+<p>Usa Helm para instalar software de terceros y paquetes con muchas opciones. Usa Kustomize para variar tus propios manifiestos por entorno.</p>
+
+<table><thead><tr><th></th><th>Helm</th><th>Kustomize</th></tr></thead><tbody><tr><td>Enfoque</td><td>Plantillas + values</td><td>Base + patches</td></tr><tr><td>Instalar</td><td>helm install</td><td>kubectl apply -k</td></tr><tr><td>Historial</td><td>Revisiones y rollback</td><td>El de tu Git</td></tr><tr><td>Integrado en kubectl</td><td>No</td><td>Sí</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=es#helm-1">▶ Abrir la lección interactiva</a>
+<nav class="pn"><a href="../../../es/leccion/nodefail/" rel="prev">Lección anterior: Cuando un nodo se cae</a><a href="../../../es/leccion/observ/" rel="next">Lección siguiente: Observabilidad y depuración</a></nav>
+<p class="attr">Lecciones basadas en <a href="https://github.com/andrentfs/kubernetes-visual">Kubernetes Visual</a>, de André Luiz (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
+</main>
+</body>
+</html>

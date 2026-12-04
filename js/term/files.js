@@ -382,7 +382,8 @@ spec:
   - port: 80
     targetPort: 80`},
 };
-const CMT_EN=[['# até 5 min para subir','# up to 5 min to start'],['(base64, não é criptografia)','(base64, not encryption)'],['# todo dia às 3h','# every day at 3 am'],['# todos os pods do namespace','# every pod in the namespace'],['# Service headless','# headless Service'],['# headless: DNS devolve o IP de cada pod','# headless: DNS returns each pod IP'],['# o Gateway','# the Gateway'],['# padrão adicionado pelo Kubernetes em todo pod:','# default added by Kubernetes to every pod:'],['# um node por vez','# one node at a time'],['# repare no nome do label','# look closely at the label']];
+/* Comentários dos YAML: [pt, en, es]. */
+const CMT_EN=[['# até 5 min para subir','# up to 5 min to start','# hasta 5 min para arrancar'],['(base64, não é criptografia)','(base64, not encryption)','(base64, no es cifrado)'],['# todo dia às 3h','# every day at 3 am','# todos los días a las 3 h'],['# todos os pods do namespace','# every pod in the namespace','# todos los pods del namespace'],['# Service headless','# headless Service','# Service headless'],['# headless: DNS devolve o IP de cada pod','# headless: DNS returns each pod IP','# headless: el DNS devuelve la IP de cada pod'],['# o Gateway','# the Gateway','# el Gateway'],['# padrão adicionado pelo Kubernetes em todo pod:','# default added by Kubernetes to every pod:','# valor por defecto que Kubernetes añade a cada pod:'],['# um node por vez','# one node at a time','# un node cada vez'],['# repare no nome do label','# look closely at the label','# fíjate en el nombre del label']];
 const D=window.K8STERM_DATA=window.K8STERM_DATA||{};
 Object.assign(D,{FILES,LS,FILEV,CMT_EN});
 })();

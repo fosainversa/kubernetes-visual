@@ -23,7 +23,7 @@ for (const exam of ['cka', 'ckad', 'cks']) {
     }
   });
   test(`${exam}: toda competência tem texto em PT e EN`, () => {
-    for (const lang of ['pt', 'en']) for (const dom of Object.keys(CERTS[exam].comp))
+    for (const lang of ['pt', 'en', 'es']) for (const dom of Object.keys(CERTS[exam].comp))
       for (const [id] of CERTS[exam].comp[dom]) assert.ok(CERTTXT[lang][exam].c[id], `${lang}.${exam}.c.${id}`);
   });
 }
@@ -37,7 +37,7 @@ test('competências não cobertas apontam para uma lição planejada com nome no
   for (const exam of ['cka', 'ckad', 'cks']) for (const dom of Object.keys(CERTS[exam].comp))
     for (const [id, , st, plan] of CERTS[exam].comp[dom]) if (st !== 'full') {
       assert.ok(plan, `${exam}.${id} sem plano`);
-      for (const lang of ['pt', 'en']) assert.ok(CERTTXT[lang].plan[plan], `${lang}.plan.${plan}`);
+      for (const lang of ['pt', 'en', 'es']) assert.ok(CERTTXT[lang].plan[plan], `${lang}.plan.${plan}`);
     }
 });
 
@@ -70,11 +70,12 @@ test('CERTS_TAB: clique numa aba sempre vale; sem clique, abre na única prova c
 });
 
 test('dicas de prova: módulo 06 tem CKS; a revisão (tudo) tem as três; PT e EN iguais', () => {
-  const w = loadSite(['data/scenes.js', 'i18n/labels.js', 'i18n/pt.js', 'i18n/en.js']);
+  const w = loadSite(['data/scenes.js', 'i18n/labels.js', 'i18n/pt.js', 'i18n/en.js', 'i18n/es.js']);
   const S = w.buildScenes(new Proxy({}, { get: () => () => [0, 0] }));
   for (const id of w.LESSON_ORDER) {
     const has = l => ['exam', 'examD', 'examS'].filter(k => w.TXT[l].les[id][k]?.t?.length).join();
     assert.equal(has('pt'), has('en'), `${id}: mesmas provas em PT e EN`);
+    assert.equal(has('es'), has('en'), `${id}: mesmas provas em ES e EN`);
     if (S[id].mod === 5) assert.ok(w.TXT.pt.les[id].examS?.t?.length, `${id}: dica CKS`);
   }
   for (const k of ['exam', 'examD', 'examS']) assert.ok(w.TXT.pt.les.tudo[k]?.t?.length, `tudo.${k}`);

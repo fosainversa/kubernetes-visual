@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workloads: DaemonSet, StatefulSet, Job y más — Ops Academy · Kubernetes</title>
+<meta name="description" content="No toda app es un Deployment. Agentes, bases de datos, tareas que terminan y estrategias de publicación. Lección del curso visual e interactivo de Kubernetes.">
+<meta name="author" content="Ops Academy">
+<link rel="canonical" href="https://fosainversa.github.io/kubernetes-visual/es/leccion/workloads/">
+<link rel="icon" href="https://fosainversa.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="pt-BR" href="https://fosainversa.github.io/kubernetes-visual/licao/workloads/">
+<link rel="alternate" hreflang="en" href="https://fosainversa.github.io/kubernetes-visual/en/lesson/workloads/">
+<link rel="alternate" hreflang="es" href="https://fosainversa.github.io/kubernetes-visual/es/leccion/workloads/">
+<link rel="alternate" hreflang="x-default" href="https://fosainversa.github.io/kubernetes-visual/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ops Academy">
+<meta property="og:title" content="Workloads: DaemonSet, StatefulSet, Job y más">
+<meta property="og:description" content="No toda app es un Deployment. Agentes, bases de datos, tareas que terminan y estrategias de publicación.">
+<meta property="og:url" content="https://fosainversa.github.io/kubernetes-visual/es/leccion/workloads/">
+<meta property="og:image" content="https://fosainversa.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Workloads: DaemonSet, StatefulSet, Job y más">
+<meta name="twitter:description" content="No toda app es un Deployment. Agentes, bases de datos, tareas que terminan y estrategias de publicación.">
+<meta name="twitter:image" content="https://fosainversa.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Workloads: DaemonSet, StatefulSet, Job y más","description":"No toda app es un Deployment. Agentes, bases de datos, tareas que terminan y estrategias de publicación.","url":"https://fosainversa.github.io/kubernetes-visual/es/leccion/workloads/","inLanguage":"es","isAccessibleForFree":true,"timeRequired":"PT14M","educationalLevel":"Intermedio","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Ops Academy · Kubernetes","url":"https://fosainversa.github.io/kubernetes-visual/"}}</script>
+<style>
+body{margin:0;background:#f3ede4;color:#211e1b;font:16px/1.6 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#6b6259}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#4a433c}
+.chips span{display:inline-block;border:1.5px solid #211e1b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#fffaf3}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#cfe7b9;color:#211e1b;border:2px solid #211e1b;border-radius:10px;box-shadow:3px 3px 0 #211e1b;text-decoration:none;font-weight:700}
+.st{background:#fffaf3;border:1.5px solid #d9cfc2;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#6b6259;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#211e1b;color:#f3ede4;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d9cfc2;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}p.attr{margin-top:2rem;font-size:.8rem;color:#6b6259}p.attr a{color:inherit}small{color:#6b6259}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=es">Ops Academy · Kubernetes</a> / Ejecutar apps · <a href="../../../licao/workloads/" hreflang="pt-BR">Versão em português</a> · <a href="../../../en/lesson/workloads/" hreflang="en">English version</a></p>
+<h1>Workloads: DaemonSet, StatefulSet, Job y más</h1>
+<p class="lede">No toda app es un Deployment. Agentes, bases de datos, tareas que terminan y estrategias de publicación.</p>
+<p class="chips"><span>14 min</span><span>Intermedio</span><span>12 pasos</span></p>
+<a class="cta" href="../../../?lang=es#workloads-1">▶ Abrir la lección interactiva</a>
+<p><small>Esta es la versión en texto. La lección interactiva tiene el diagrama animado de cada paso.</small></p>
+<h2>Vas a aprender</h2>
+<ul><li>Elegir el workload adecuado para cada caso</li><li>Usar un DaemonSet para un pod por nodo</li><li>Entender el StatefulSet: nombre fijo, orden y disco</li><li>Ejecutar tareas con Job y CronJob</li><li>Usar init containers y sidecars</li><li>Hacer blue/green y canary con lo básico de Kubernetes</li></ul>
+<h2>Paso a paso</h2>
+<section class="st"><h3><span>Paso 1 · Contexto</span>Deployment: para apps sin estado</h3>
+<p>Un Deployment es perfecto para apps sin estado, como la API de la tienda: las réplicas son idénticas y cualquiera puede sustituirse por otra.</p>
+<p>Pero hay casos que no encajan: un agente que debe correr en cada máquina, una base de datos donde cada réplica es distinta, una tarea que debe terminar.</p>
+</section>
+<section class="st"><h3><span>Paso 2 · Concepto</span>DaemonSet: un pod en cada nodo</h3>
+<p>Un DaemonSet garantiza exactamente un pod en cada nodo (o en cada nodo que cumpla un selector). Cuando entra un nodo nuevo, recibe su pod enseguida.</p>
+<p>Es la herramienta adecuada para agentes de logs (Fluent Bit), monitorización (node-exporter) y red (el propio CNI y kube-proxy).</p>
+<p class="nt good"><b>Bueno saberlo:</b> Los DaemonSets no usan un número de réplicas: el número de nodos decide cuántos pods existen.</p>
+<pre><code>kubectl get ds -A</code></pre></section>
+<section class="st"><h3><span>Paso 3 · Concepto</span>StatefulSet: cada réplica es única</h3>
+<p>Las bases de datos necesitan que cada réplica tenga una identidad fija. Un StatefulSet crea pods con nombres estables (db-0, db-1, db-2) y, con volumeClaimTemplates, un PVC propio para cada uno.</p>
+<p>Si db-1 muere, nace un db-1 nuevo que monta el mismo disco data-db-1. Un Service headless da a cada réplica la dirección db-1.db.</p>
+<p class="nt key"><b>Idea clave:</b> Deployment: réplicas intercambiables. StatefulSet: réplicas con nombre, orden y disco propios.</p></section>
+<section class="st"><h3><span>Paso 4 · Concepto</span>Un StatefulSet arranca en orden</h3>
+<p>Por defecto, el StatefulSet arranca db-0, espera a que esté listo, luego db-1 y solo después db-2. Para apagar o reducir, va al revés.</p>
+<p>Eso permite a la base de datos elegir su primaria antes de que se unan las réplicas.</p>
+</section>
+<section class="st"><h3><span>Paso 5 · Concepto</span>Job: una tarea que termina</h3>
+<p>Un Job ejecuta pods hasta que la tarea termina, y luego se detiene. completions dice cuántas veces debe tener éxito; parallelism, cuántos corren a la vez.</p>
+<p>Los pods de un Job usan restartPolicy Never u OnFailure. Al terminar se quedan en Completed para que puedas leer los logs.</p>
+
+<pre><code>kubectl create job relatorio --image=busybox -- sh -c &quot;echo ok&quot;</code></pre></section>
+<section class="st"><h3><span>Paso 6 · Problema</span>Cuando el Job falla</h3>
+<p>Si los pods fallan, el Job reintenta, esperando cada vez más. Tras backoffLimit intentos (6 por defecto), se rinde y marca el Job como Failed.</p>
+<p>activeDeadlineSeconds limita el tiempo total, y ttlSecondsAfterFinished borra el Job solo al cabo de un tiempo.</p>
+<p class="nt warn"><b>Atención:</b> Sin backoffLimit ni plazo, un Job con un bug puede seguir creando pods durante mucho tiempo.</p></section>
+<section class="st"><h3><span>Paso 7 · Concepto</span>CronJob: una tarea con horario</h3>
+<p>Un CronJob crea un Job nuevo a cada hora programada. El formato es el cron de Linux: &quot;0 3 * * *&quot; es todos los días a las 3 de la mañana.</p>
+<p>concurrencyPolicy dice qué hacer si la ejecución anterior no ha terminado: permitirlo (Allow), saltarla (Forbid) o sustituirla (Replace).</p>
+
+<table><thead><tr><th>Expresión</th><th>Cuándo</th></tr></thead><tbody><tr><td>*/5 * * * *</td><td>Cada 5 minutos</td></tr><tr><td>0 3 * * *</td><td>Todos los días a las 3 de la mañana</td></tr><tr><td>0 0 * * 0</td><td>Domingo a medianoche</td></tr></tbody></table>
+<pre><code>kubectl create cronjob backup --image=busybox --schedule=&quot;0 3 * * *&quot; -- sh -c &quot;date&quot;</code></pre></section>
+<section class="st"><h3><span>Paso 8 · Concepto</span>Init containers: prepararse primero</h3>
+<p>Los init containers corren antes del container principal, de uno en uno, y deben terminar con éxito. Solo entonces arranca la app.</p>
+<p>Usos típicos: esperar a que la base de datos responda, descargar una configuración, corregir los permisos de un volumen.</p>
+<p class="nt warn"><b>Atención:</b> ¿Pod atascado en Init:0/1? El init container no ha terminado. Lee su log con kubectl logs pod -c nombre-del-init.</p></section>
+<section class="st"><h3><span>Paso 9 · Concepto</span>Sidecars y otros patrones</h3>
+<p>Un sidecar corre junto a la app en el mismo pod: un proxy, un recolector de logs. En la forma nativa, se declara en initContainers con restartPolicy: Always: arranca antes que la app y sigue corriendo a su lado.</p>
+<p>Otros patrones: adapter (traduce la salida de la app a otro formato) y ambassador (un proxy local hacia servicios externos).</p>
+</section>
+<section class="st"><h3><span>Paso 10 · Concepto</span>Blue/green: cambiarlo todo de golpe</h3>
+<p>Corres dos Deployments completos: blue (v1, en producción) y green (v2, nuevo). El Service apunta a uno de ellos mediante la label version.</p>
+<p>Cuando green está probado, cambia el selector del Service a version=v2. El cambio es instantáneo, y volver atrás es solo cambiar el selector otra vez.</p>
+<p class="nt good"><b>Bueno saberlo:</b> Cuesta el doble de pods durante el cambio, pero el rollback tarda un segundo.</p>
+<pre><code>kubectl patch svc loja -p '{&quot;spec&quot;:{&quot;selector&quot;:{&quot;version&quot;:&quot;v2&quot;}}}'</code></pre></section>
+<section class="st"><h3><span>Paso 11 · Concepto</span>Canary: probar con unos pocos clientes</h3>
+<p>Dos Deployments con la misma label app=loja: tres pods v1 y un pod v2. El Service envía tráfico a los cuatro, así que más o menos el 25% de los clientes usa la versión nueva.</p>
+<p>Si todo va bien, sube las réplicas de v2 y baja las de v1 hasta completar el cambio.</p>
+<p class="nt good"><b>Bueno saberlo:</b> Para porcentajes exactos sin hacer malabares con réplicas, la Gateway API admite pesos en las rutas.</p></section>
+<section class="st"><h3><span>Paso 12 · Resumen</span>Resumen: qué workload usar</h3>
+<p>Elige según la naturaleza del trabajo, no por costumbre.</p>
+
+<table><thead><tr><th>Workload</th><th>Úsalo para</th></tr></thead><tbody><tr><td>Deployment</td><td>Apps sin estado</td></tr><tr><td>StatefulSet</td><td>Bases de datos y apps con identidad</td></tr><tr><td>DaemonSet</td><td>Un agente por nodo</td></tr><tr><td>Job</td><td>Una tarea que termina</td></tr><tr><td>CronJob</td><td>Una tarea programada</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=es#workloads-1">▶ Abrir la lección interactiva</a>
+<nav class="pn"><a href="../../../es/leccion/pods/" rel="prev">Lección anterior: Pods y Deployments</a><a href="../../../es/leccion/config/" rel="next">Lección siguiente: ConfigMaps, Secrets y SecurityContext</a></nav>
+<p class="attr">Lecciones basadas en <a href="https://github.com/andrentfs/kubernetes-visual">Kubernetes Visual</a>, de André Luiz (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
+</main>
+</body>
+</html>

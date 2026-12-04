@@ -2,7 +2,7 @@
 import { test, expect } from '@playwright/test';
 import { open, allSteps, go } from './helpers.mjs';
 
-for (const lang of ['pt', 'en']) {
+for (const lang of ['pt', 'en', 'es']) {
   test(`todos os passos abrem sem erro e sem sobreposição (${lang})`, async ({ page }) => {
     const errors = await open(page, 'intro-1', lang);
     const steps = await allSteps(page);

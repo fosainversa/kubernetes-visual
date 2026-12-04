@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juntándolo todo — Ops Academy · Kubernetes</title>
+<meta name="description" content="Desde un toque en el móvil hasta el container, con todas las piezas trabajando juntas. Lección del curso visual e interactivo de Kubernetes.">
+<meta name="author" content="Ops Academy">
+<link rel="canonical" href="https://fosainversa.github.io/kubernetes-visual/es/leccion/tudo/">
+<link rel="icon" href="https://fosainversa.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="pt-BR" href="https://fosainversa.github.io/kubernetes-visual/licao/tudo/">
+<link rel="alternate" hreflang="en" href="https://fosainversa.github.io/kubernetes-visual/en/lesson/tudo/">
+<link rel="alternate" hreflang="es" href="https://fosainversa.github.io/kubernetes-visual/es/leccion/tudo/">
+<link rel="alternate" hreflang="x-default" href="https://fosainversa.github.io/kubernetes-visual/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ops Academy">
+<meta property="og:title" content="Juntándolo todo">
+<meta property="og:description" content="Desde un toque en el móvil hasta el container, con todas las piezas trabajando juntas.">
+<meta property="og:url" content="https://fosainversa.github.io/kubernetes-visual/es/leccion/tudo/">
+<meta property="og:image" content="https://fosainversa.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Juntándolo todo">
+<meta name="twitter:description" content="Desde un toque en el móvil hasta el container, con todas las piezas trabajando juntas.">
+<meta name="twitter:image" content="https://fosainversa.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Juntándolo todo","description":"Desde un toque en el móvil hasta el container, con todas las piezas trabajando juntas.","url":"https://fosainversa.github.io/kubernetes-visual/es/leccion/tudo/","inLanguage":"es","isAccessibleForFree":true,"timeRequired":"PT5M","educationalLevel":"Principiante","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Ops Academy · Kubernetes","url":"https://fosainversa.github.io/kubernetes-visual/"}}</script>
+<style>
+body{margin:0;background:#f3ede4;color:#211e1b;font:16px/1.6 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#6b6259}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#4a433c}
+.chips span{display:inline-block;border:1.5px solid #211e1b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#fffaf3}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#cfe7b9;color:#211e1b;border:2px solid #211e1b;border-radius:10px;box-shadow:3px 3px 0 #211e1b;text-decoration:none;font-weight:700}
+.st{background:#fffaf3;border:1.5px solid #d9cfc2;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#6b6259;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#211e1b;color:#f3ede4;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d9cfc2;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}p.attr{margin-top:2rem;font-size:.8rem;color:#6b6259}p.attr a{color:inherit}small{color:#6b6259}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=es">Ops Academy · Kubernetes</a> / Seguridad y visión general · <a href="../../../licao/tudo/" hreflang="pt-BR">Versão em português</a> · <a href="../../../en/lesson/tudo/" hreflang="en">English version</a></p>
+<h1>Juntándolo todo</h1>
+<p class="lede">Desde un toque en el móvil hasta el container, con todas las piezas trabajando juntas.</p>
+<p class="chips"><span>5 min</span><span>Principiante</span><span>3 pasos</span></p>
+<a class="cta" href="../../../?lang=es#tudo-1">▶ Abrir la lección interactiva</a>
+<p><small>Esta es la versión en texto. La lección interactiva tiene el diagrama animado de cada paso.</small></p>
+<h2>Vas a aprender</h2>
+<ul><li>Seguir una petición desde el cliente hasta el pod</li><li>Ver al control plane trabajando entre bastidores</li><li>Repasar qué hace cada pieza</li></ul>
+<h2>Paso a paso</h2>
+<section class="st"><h3><span>Paso 1 · Resumen</span>El viaje de una petición</h3>
+<p>Una clienta abre loja.com en el móvil. La petición llega al Ingress, la recepción pública, que lee la dirección y la reenvía al Service api.</p>
+<p>El Service elige uno de los pods listos, en cualquier nodo, y la respuesta vuelve por el mismo camino. Todo esto en unos pocos milisegundos.</p>
+</section>
+<section class="st"><h3><span>Paso 2 · Resumen</span>Mientras tanto, entre bastidores</h3>
+<p>El control plane no forma parte de la petición, pero lo vigila todo. El HPA sigue la CPU, los controllers cuentan réplicas, el scheduler coloca pods nuevos y el kubelet de cada nodo hace health checks.</p>
+<p>Si algo sale mal (un pod muere, un nodo se cae, el tráfico se duplica), alguien del equipo lo nota y lo arregla, sin despertarte.</p>
+<p class="nt key"><b>Idea clave:</b> Tu trabajo pasa de hacer a declarar. Tú describes el estado deseado; Kubernetes trabaja sin parar para que la realidad coincida.</p></section>
+<section class="st"><h3><span>Paso 3 · Resumen</span>Glosario de bolsillo</h3>
+<p>Con estas piezas ya puedes seguir la mayoría de las conversaciones sobre Kubernetes.</p>
+<p class="nt good"><b>Bueno saberlo:</b> Para practicar: instala kind o minikube en tu ordenador y crea tu primer Deployment.</p>
+<table><thead><tr><th>Pieza</th><th>En una frase</th></tr></thead><tbody><tr><td>Container</td><td>Una app empaquetada con todo lo que necesita</td></tr><tr><td>Pod</td><td>La casa del container en el clúster, con una IP</td></tr><tr><td>Node</td><td>Una máquina del clúster</td></tr><tr><td>Deployment</td><td>Cuántas copias y qué versión</td></tr><tr><td>Service</td><td>Nombre fijo y reparto de carga</td></tr><tr><td>Ingress</td><td>Puerta de entrada desde internet</td></tr><tr><td>HPA</td><td>Ajusta el número de pods</td></tr><tr><td>Probes</td><td>Comprueban si un pod está listo y vivo</td></tr><tr><td>RBAC</td><td>Quién puede hacer qué</td></tr><tr><td>Control plane</td><td>La sala que lo decide todo</td></tr></tbody></table>
+<pre><code>kubectl get all</code></pre></section>
+<a class="cta" href="../../../?lang=es#tudo-1">▶ Abrir la lección interactiva</a>
+<nav class="pn"><a href="../../../es/leccion/rbac/" rel="prev">Lección anterior: Seguridad y RBAC</a><a href="../../../es/leccion/hardening/" rel="next">Lección siguiente: Seguridad del clúster: CIS, API, tokens, metadatos y TLS</a></nav>
+<p class="attr">Lecciones basadas en <a href="https://github.com/andrentfs/kubernetes-visual">Kubernetes Visual</a>, de André Luiz (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
+</main>
+</body>
+</html>

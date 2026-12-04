@@ -65,9 +65,14 @@ test('baixa só os textos do idioma em uso; o outro só na troca (ADR-003)', asy
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   expect(got.sort()).toEqual(['en', 'labels', 'pt']);
   await expect(page.locator('#title')).toHaveText(/Pod/);
+  await page.locator('#langB').click();
+  await page.locator('#langM button[data-l="es"]').click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+  expect(got.sort()).toEqual(['en', 'es', 'labels', 'pt']);
+  await expect(page.locator('#title')).toHaveText(/Pod/);
 });
 
-for (const [lang, path, title] of [['pt', 'licao/nodefail/', 'Quando um node cai'], ['en', 'en/lesson/nodefail/', 'When a node goes down']]) {
+for (const [lang, path, title] of [['pt', 'licao/nodefail/', 'Quando um node cai'], ['en', 'en/lesson/nodefail/', 'When a node goes down'], ['es', 'es/leccion/nodefail/', 'Cuando un nodo se cae']]) {
   test(`página estática da lição abre a versão interativa no idioma dela (${lang}, ADR-005)`, async ({ page }) => {
     await hermetic(page);
     await page.addInitScript(() => { try { localStorage.setItem('k8s-lang', 'xx'); } catch {} });
@@ -137,7 +142,7 @@ test('escolha da prova persiste entre lições e após recarregar; idioma inglê
 
 test('todas as lições, PT e EN: caixa “Na prova” só onde há dicas e as 3 abas respondem', async ({ page }) => {
   test.setTimeout(120000);
-  for (const lang of ['pt', 'en']) {
+  for (const lang of ['pt', 'en', 'es']) {
     const errors = await open(page, 'intro-1', lang);
     const lessons = await page.evaluate(() => L.map(l => ({ id: l.id, tips: { cka: !!l.exam, ckad: !!l.examD, cks: !!l.examS } })));
     expect(lessons).toHaveLength(27);
@@ -204,7 +209,7 @@ const barHits = page => page.evaluate(() => {
   }
   return out;
 });
-for (const lang of ['pt', 'en']) {
+for (const lang of ['pt', 'en', 'es']) {
   test(`cabeçalho sem sobreposição em 14 larguras (${lang})`, async ({ page }) => {
     await open(page, 'porque-1', lang);
     for (const w of [360, 420, 560, 600, 700, 760, 1024, 1240, 1286, 1366, 1470, 1512, 1600, 1728]) {

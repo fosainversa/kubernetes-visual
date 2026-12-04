@@ -3,29 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Isolamento e criptografia: Secrets, sandboxes e mTLS — Kubernetes Visual</title>
+<title>Isolamento e criptografia: Secrets, sandboxes e mTLS — Ops Academy · Kubernetes</title>
 <meta name="description" content="Proteger os dados e separar quem divide o cluster: Secrets criptografados no etcd, times isolados, containers em sandbox e tráfego cifrado entre pods. Lição do curso visual e interativo de Kubernetes.">
-<meta name="author" content="André Luiz">
-<link rel="canonical" href="https://andrentfs.github.io/kubernetes-visual/licao/isolamento/">
-<link rel="icon" href="https://andrentfs.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/isolamento/">
-<link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/isolamento/">
-<link rel="alternate" hreflang="x-default" href="https://andrentfs.github.io/kubernetes-visual/">
+<meta name="author" content="Ops Academy">
+<link rel="canonical" href="https://fosainversa.github.io/kubernetes-visual/licao/isolamento/">
+<link rel="icon" href="https://fosainversa.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="pt-BR" href="https://fosainversa.github.io/kubernetes-visual/licao/isolamento/">
+<link rel="alternate" hreflang="en" href="https://fosainversa.github.io/kubernetes-visual/en/lesson/isolamento/">
+<link rel="alternate" hreflang="es" href="https://fosainversa.github.io/kubernetes-visual/es/leccion/isolamento/">
+<link rel="alternate" hreflang="x-default" href="https://fosainversa.github.io/kubernetes-visual/">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="Kubernetes Visual">
+<meta property="og:site_name" content="Ops Academy">
 <meta property="og:title" content="Isolamento e criptografia: Secrets, sandboxes e mTLS">
 <meta property="og:description" content="Proteger os dados e separar quem divide o cluster: Secrets criptografados no etcd, times isolados, containers em sandbox e tráfego cifrado entre pods.">
-<meta property="og:url" content="https://andrentfs.github.io/kubernetes-visual/licao/isolamento/">
-<meta property="og:image" content="https://andrentfs.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:url" content="https://fosainversa.github.io/kubernetes-visual/licao/isolamento/">
+<meta property="og:image" content="https://fosainversa.github.io/kubernetes-visual/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Isolamento e criptografia: Secrets, sandboxes e mTLS">
 <meta name="twitter:description" content="Proteger os dados e separar quem divide o cluster: Secrets criptografados no etcd, times isolados, containers em sandbox e tráfego cifrado entre pods.">
-<meta name="twitter:image" content="https://andrentfs.github.io/kubernetes-visual/assets/og-image.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Isolamento e criptografia: Secrets, sandboxes e mTLS","description":"Proteger os dados e separar quem divide o cluster: Secrets criptografados no etcd, times isolados, containers em sandbox e tráfego cifrado entre pods.","url":"https://andrentfs.github.io/kubernetes-visual/licao/isolamento/","inLanguage":"pt-BR","isAccessibleForFree":true,"timeRequired":"PT14M","educationalLevel":"Avançado","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://andrentfs.github.io/kubernetes-visual/"}}</script>
+<meta name="twitter:image" content="https://fosainversa.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Isolamento e criptografia: Secrets, sandboxes e mTLS","description":"Proteger os dados e separar quem divide o cluster: Secrets criptografados no etcd, times isolados, containers em sandbox e tráfego cifrado entre pods.","url":"https://fosainversa.github.io/kubernetes-visual/licao/isolamento/","inLanguage":"pt-BR","isAccessibleForFree":true,"timeRequired":"PT14M","educationalLevel":"Avançado","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Ops Academy · Kubernetes","url":"https://fosainversa.github.io/kubernetes-visual/"}}</script>
 <style>
 body{margin:0;background:#f3ede4;color:#211e1b;font:16px/1.6 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
 main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
@@ -38,12 +40,12 @@ h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#4a433c}
 .nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
 pre{background:#211e1b;color:#f3ede4;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
 table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d9cfc2;padding:.3rem .5rem;text-align:left}
-nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#6b6259}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}p.attr{margin-top:2rem;font-size:.8rem;color:#6b6259}p.attr a{color:inherit}small{color:#6b6259}
 </style>
 </head>
 <body>
 <main>
-<p class="bc"><a href="../../?lang=pt">Kubernetes Visual</a> / Segurança avançada (CKS) · <a href="../../en/lesson/isolamento/" hreflang="en">English version</a></p>
+<p class="bc"><a href="../../?lang=pt">Ops Academy · Kubernetes</a> / Segurança avançada (CKS) · <a href="../../en/lesson/isolamento/" hreflang="en">English version</a> · <a href="../../es/leccion/isolamento/" hreflang="es">Versión en español</a></p>
 <h1>Isolamento e criptografia: Secrets, sandboxes e mTLS</h1>
 <p class="lede">Proteger os dados e separar quem divide o cluster: Secrets criptografados no etcd, times isolados, containers em sandbox e tráfego cifrado entre pods.</p>
 <p class="chips"><span>14 min</span><span>Avançado</span><span>11 passos</span></p>
@@ -103,6 +105,7 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <table><thead><tr><th>Risco</th><th>Proteção</th></tr></thead><tbody><tr><td>Secret legível no etcd</td><td>EncryptionConfiguration</td></tr><tr><td>Leitura pela API</td><td>RBAC em secrets</td></tr><tr><td>Time afetando outro</td><td>namespace + RBAC + NetworkPolicy + quota</td></tr><tr><td>Escape de container</td><td>RuntimeClass (gVisor, Kata)</td></tr><tr><td>Tráfego em texto puro</td><td>mTLS (Istio, Cilium)</td></tr></tbody></table></section>
 <a class="cta" href="../../?lang=pt#isolamento-1">▶ Abrir a lição interativa</a>
 <nav class="pn"><a href="../../licao/sistema/" rel="prev">Lição anterior: Hardening do sistema: host, portas, AppArmor e seccomp</a><a href="../../licao/supply/" rel="next">Próxima lição: Cadeia de suprimentos: imagens, SBOM e assinaturas</a></nav>
+<p class="attr">Lições baseadas no <a href="https://github.com/andrentfs/kubernetes-visual">Kubernetes Visual</a>, de André Luiz (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
 </main>
 </body>
 </html>

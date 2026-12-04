@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Imágenes de containers — Ops Academy · Kubernetes</title>
+<meta name="description" content="Cómo se construye una imagen por capas, cómo se publica y cómo mantenerla pequeña y segura. Lección del curso visual e interactivo de Kubernetes.">
+<meta name="author" content="Ops Academy">
+<link rel="canonical" href="https://fosainversa.github.io/kubernetes-visual/es/leccion/images/">
+<link rel="icon" href="https://fosainversa.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="pt-BR" href="https://fosainversa.github.io/kubernetes-visual/licao/images/">
+<link rel="alternate" hreflang="en" href="https://fosainversa.github.io/kubernetes-visual/en/lesson/images/">
+<link rel="alternate" hreflang="es" href="https://fosainversa.github.io/kubernetes-visual/es/leccion/images/">
+<link rel="alternate" hreflang="x-default" href="https://fosainversa.github.io/kubernetes-visual/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ops Academy">
+<meta property="og:title" content="Imágenes de containers">
+<meta property="og:description" content="Cómo se construye una imagen por capas, cómo se publica y cómo mantenerla pequeña y segura.">
+<meta property="og:url" content="https://fosainversa.github.io/kubernetes-visual/es/leccion/images/">
+<meta property="og:image" content="https://fosainversa.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Imágenes de containers">
+<meta name="twitter:description" content="Cómo se construye una imagen por capas, cómo se publica y cómo mantenerla pequeña y segura.">
+<meta name="twitter:image" content="https://fosainversa.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Imágenes de containers","description":"Cómo se construye una imagen por capas, cómo se publica y cómo mantenerla pequeña y segura.","url":"https://fosainversa.github.io/kubernetes-visual/es/leccion/images/","inLanguage":"es","isAccessibleForFree":true,"timeRequired":"PT10M","educationalLevel":"Principiante","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Ops Academy · Kubernetes","url":"https://fosainversa.github.io/kubernetes-visual/"}}</script>
+<style>
+body{margin:0;background:#f3ede4;color:#211e1b;font:16px/1.6 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#6b6259}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#4a433c}
+.chips span{display:inline-block;border:1.5px solid #211e1b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#fffaf3}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#cfe7b9;color:#211e1b;border:2px solid #211e1b;border-radius:10px;box-shadow:3px 3px 0 #211e1b;text-decoration:none;font-weight:700}
+.st{background:#fffaf3;border:1.5px solid #d9cfc2;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#6b6259;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#211e1b;color:#f3ede4;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d9cfc2;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}p.attr{margin-top:2rem;font-size:.8rem;color:#6b6259}p.attr a{color:inherit}small{color:#6b6259}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=es">Ops Academy · Kubernetes</a> / Fundamentos · <a href="../../../licao/images/" hreflang="pt-BR">Versão em português</a> · <a href="../../../en/lesson/images/" hreflang="en">English version</a></p>
+<h1>Imágenes de containers</h1>
+<p class="lede">Cómo se construye una imagen por capas, cómo se publica y cómo mantenerla pequeña y segura.</p>
+<p class="chips"><span>10 min</span><span>Principiante</span><span>9 pasos</span></p>
+<a class="cta" href="../../../?lang=es#images-1">▶ Abrir la lección interactiva</a>
+<p><small>Esta es la versión en texto. La lección interactiva tiene el diagrama animado de cada paso.</small></p>
+<h2>Vas a aprender</h2>
+<ul><li>Leer un Dockerfile</li><li>Entender las capas y la caché</li><li>Publicar una imagen en un registry</li><li>Hacer builds multi-stage</li><li>Usar los tags con responsabilidad</li><li>Hacer la imagen más segura</li></ul>
+<h2>Paso a paso</h2>
+<section class="st"><h3><span>Paso 1 · Contexto</span>Una imagen es una pila de capas</h3>
+<p>Una imagen no es un único archivo: es una pila de capas, una encima de otra. Cada instrucción del Dockerfile crea una capa.</p>
+<p>La primera es la base (como node:22, que ya incluye Node.js); después vienen tus archivos y comandos.</p>
+</section>
+<section class="st"><h3><span>Paso 2 · Concepto</span>El Dockerfile, línea a línea</h3>
+<p>FROM elige la imagen base. WORKDIR define la carpeta de trabajo. COPY trae archivos de tu ordenador. RUN ejecuta un comando durante el build, como instalar dependencias.</p>
+<p>CMD (o ENTRYPOINT) dice qué ejecutar cuando arranca el container. docker build -t loja/api:1.0 . lo reúne todo en una imagen con nombre y tag.</p>
+<p class="nt good"><b>Bueno saberlo:</b> Herramientas como podman y buildah usan el mismo Dockerfile, sin necesitar Docker.</p>
+<pre><code>docker build -t loja/api:1.0 .</code></pre></section>
+<section class="st"><h3><span>Paso 3 · Concepto</span>Caché: rehacer solo lo que cambió</h3>
+<p>Al reconstruir, las capas sin cambios salen de la caché. Si solo cambió el código, solo se rehace la última capa (COPY . .): el build tarda segundos.</p>
+<p>Por eso importa el orden: lo que casi nunca cambia (las dependencias) va arriba; lo que siempre cambia (el código), al final.</p>
+</section>
+<section class="st"><h3><span>Paso 4 · Problema</span>Orden equivocado, build lento</h3>
+<p>Si COPY . . va antes de RUN npm ci, cualquier cambio en el código invalida la caché de ahí hacia abajo. Las dependencias se descargan de nuevo en cada build.</p>
+<p>Copia primero solo package.json, instala y después copia el resto.</p>
+<p class="nt warn"><b>Atención:</b> Una capa que cambia invalida todas las capas que vienen después.</p></section>
+<section class="st"><h3><span>Paso 5 · Solución</span>Publicar en el registry</h3>
+<p>docker push envía la imagen a un registry (Docker Hub, GHCR, ECR, Harbor). Los nodos del clúster la descargan de ahí cuando un pod la necesita.</p>
+<p>El nombre completo incluye el registry: registry.loja.com/api:1.0. Sin dirección, el valor por defecto es Docker Hub.</p>
+
+<pre><code>docker push registry.loja.com/api:1.0</code></pre></section>
+<section class="st"><h3><span>Paso 6 · Concepto</span>Multi-stage: construir a lo grande, entregar en pequeño</h3>
+<p>Compilar necesita herramientas pesadas; ejecutar, no. Un Dockerfile multi-stage tiene varios FROM: la primera etapa compila, la última copia solo el resultado (COPY --from=build).</p>
+<p>La imagen final ocupa decenas de MB en lugar de cientos: se descarga antes y da menos con lo que trabajar a un atacante.</p>
+</section>
+<section class="st"><h3><span>Paso 7 · Compromiso</span>Compromiso: el peligro de latest</h3>
+<p>latest es solo un nombre; no significa «la más nueva», y puede apuntar a cosas distintas en momentos distintos. Dos nodos pueden correr versiones distintas con el mismo tag.</p>
+<p>Usa tags con versión (api:1.4.2) o, para ir sobre seguro, el digest (api@sha256:…), que identifica el contenido exacto.</p>
+<p class="nt warn"><b>Atención:</b> imagePullPolicy Always descarga siempre; IfNotPresent usa lo que ya hay en el nodo. Con latest, el valor por defecto es Always.</p></section>
+<section class="st"><h3><span>Paso 8 · Concepto</span>Imágenes más seguras</h3>
+<p>Parte de una base mínima (alpine, distroless). Añade USER con un usuario sin privilegios, para que el container no corra como root.</p>
+<p>Escanea la imagen con herramientas como Trivy antes de publicarla, y reconstrúyela cuando la base reciba correcciones.</p>
+</section>
+<section class="st"><h3><span>Paso 9 · Resumen</span>Resumen: buenas imágenes</h3>
+<p>Pequeñas, con versión fija, sin root y con las capas en el orden correcto.</p>
+
+<table><thead><tr><th>Práctica</th><th>Por qué</th></tr></thead><tbody><tr><td>Multi-stage</td><td>Imagen final pequeña</td></tr><tr><td>Orden de las capas</td><td>Caché rápida</td></tr><tr><td>Tag con versión</td><td>Despliegues predecibles</td></tr><tr><td>USER sin root</td><td>Menos riesgo</td></tr><tr><td>Base mínima</td><td>Menos fallos conocidos</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=es#images-1">▶ Abrir la lección interactiva</a>
+<nav class="pn"><a href="../../../es/leccion/cluster/" rel="prev">Lección anterior: Anatomía de un clúster</a><a href="../../../es/leccion/pods/" rel="next">Lección siguiente: Pods y Deployments</a></nav>
+<p class="attr">Lecciones basadas en <a href="https://github.com/andrentfs/kubernetes-visual">Kubernetes Visual</a>, de André Luiz (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
+</main>
+</body>
+</html>

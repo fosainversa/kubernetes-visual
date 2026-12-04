@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anatomía de un clúster — Ops Academy · Kubernetes</title>
+<meta name="description" content="¿Quién decide dónde corre cada cosa? Una visita guiada a la sala y la cocina del clúster. Lección del curso visual e interactivo de Kubernetes.">
+<meta name="author" content="Ops Academy">
+<link rel="canonical" href="https://fosainversa.github.io/kubernetes-visual/es/leccion/cluster/">
+<link rel="icon" href="https://fosainversa.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="pt-BR" href="https://fosainversa.github.io/kubernetes-visual/licao/cluster/">
+<link rel="alternate" hreflang="en" href="https://fosainversa.github.io/kubernetes-visual/en/lesson/cluster/">
+<link rel="alternate" hreflang="es" href="https://fosainversa.github.io/kubernetes-visual/es/leccion/cluster/">
+<link rel="alternate" hreflang="x-default" href="https://fosainversa.github.io/kubernetes-visual/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ops Academy">
+<meta property="og:title" content="Anatomía de un clúster">
+<meta property="og:description" content="¿Quién decide dónde corre cada cosa? Una visita guiada a la sala y la cocina del clúster.">
+<meta property="og:url" content="https://fosainversa.github.io/kubernetes-visual/es/leccion/cluster/">
+<meta property="og:image" content="https://fosainversa.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Anatomía de un clúster">
+<meta name="twitter:description" content="¿Quién decide dónde corre cada cosa? Una visita guiada a la sala y la cocina del clúster.">
+<meta name="twitter:image" content="https://fosainversa.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Anatomía de un clúster","description":"¿Quién decide dónde corre cada cosa? Una visita guiada a la sala y la cocina del clúster.","url":"https://fosainversa.github.io/kubernetes-visual/es/leccion/cluster/","inLanguage":"es","isAccessibleForFree":true,"timeRequired":"PT10M","educationalLevel":"Principiante","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Ops Academy · Kubernetes","url":"https://fosainversa.github.io/kubernetes-visual/"}}</script>
+<style>
+body{margin:0;background:#f3ede4;color:#211e1b;font:16px/1.6 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#6b6259}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#4a433c}
+.chips span{display:inline-block;border:1.5px solid #211e1b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#fffaf3}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#cfe7b9;color:#211e1b;border:2px solid #211e1b;border-radius:10px;box-shadow:3px 3px 0 #211e1b;text-decoration:none;font-weight:700}
+.st{background:#fffaf3;border:1.5px solid #d9cfc2;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#6b6259;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#211e1b;color:#f3ede4;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d9cfc2;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}p.attr{margin-top:2rem;font-size:.8rem;color:#6b6259}p.attr a{color:inherit}small{color:#6b6259}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=es">Ops Academy · Kubernetes</a> / Fundamentos · <a href="../../../licao/cluster/" hreflang="pt-BR">Versão em português</a> · <a href="../../../en/lesson/cluster/" hreflang="en">English version</a></p>
+<h1>Anatomía de un clúster</h1>
+<p class="lede">¿Quién decide dónde corre cada cosa? Una visita guiada a la sala y la cocina del clúster.</p>
+<p class="chips"><span>10 min</span><span>Principiante</span><span>11 pasos</span></p>
+<a class="cta" href="../../../?lang=es#cluster-1">▶ Abrir la lección interactiva</a>
+<p><small>Esta es la versión en texto. La lección interactiva tiene el diagrama animado de cada paso.</small></p>
+<h2>Vas a aprender</h2>
+<ul><li>Saber qué son un clúster y un nodo</li><li>Distinguir el control plane de los nodos</li><li>Conocer el API server, etcd, el scheduler y los controllers</li><li>Saber qué corre dentro de cada nodo</li></ul>
+<h2>Paso a paso</h2>
+<section class="st"><h3><span>Paso 1 · Concepto</span>Un clúster es un equipo de máquinas</h3>
+<p>Un clúster es un grupo de ordenadores que trabajan como si fueran uno solo. Cada ordenador del grupo es un nodo.</p>
+<p>Tus containers corren dentro de pods (la próxima lección los explica en detalle), y los pods se reparten entre los nodos. No te importa en qué máquina está cada uno: de eso se encarga el clúster.</p>
+<p class="nt key"><b>Idea clave:</b> Ya no hablas con los servidores uno a uno. Hablas con el clúster, y él reparte el trabajo.</p>
+<pre><code>kubectl get nodes</code></pre></section>
+<section class="st"><h3><span>Paso 2 · Concepto</span>La sala y la cocina</h3>
+<p>Piensa en un restaurante. En la cocina, los cocineros preparan los platos. En la sala, alguien toma los pedidos, lo anota todo y decide quién hace qué.</p>
+<p>Un clúster funciona igual: los nodos son la cocina, donde las aplicaciones corren de verdad. El control plane es la sala: no cocina nada, solo toma decisiones.</p>
+<p class="nt good"><b>Bueno saberlo:</b> Con servicios en la nube como EKS (Amazon), GKE (Google) y AKS (Microsoft), el proveedor gestiona la sala por ti. Tú solo ves, y pagas, los nodos.</p></section>
+<section class="st"><h3><span>Paso 3 · Concepto</span>API server: el mostrador de pedidos</h3>
+<p>Toda petición al clúster pasa por un único mostrador: el API server. Cuando escribes un comando en kubectl, la herramienta de línea de comandos de Kubernetes, este envía una petición a ese mostrador.</p>
+<p>Los demás componentes tampoco hablan entre sí directamente: todos leen y escriben a través del mostrador. Así hay una sola fuente de verdad y un solo lugar donde comprobar permisos.</p>
+<p class="nt key"><b>Idea clave:</b> kubectl es la carta con la que pides; el API server es el mostrador que toma el pedido, comprueba que tienes permiso y lo anota.</p>
+<pre><code>kubectl get pods</code></pre></section>
+<section class="st"><h3><span>Paso 4 · Concepto</span>etcd: la libreta de la sala</h3>
+<p>Todo lo que el mostrador acepta se anota en una libreta llamada etcd: qué apps existen, cuántas copias de cada una, qué configuraciones. Es la memoria del clúster.</p>
+<p>Para no perder nunca las notas, etcd guarda copias en 3 o 5 máquinas y solo confirma una escritura cuando la mayoría está de acuerdo. Eso se llama consenso.</p>
+<p class="nt warn"><b>Atención:</b> Si etcd se pierde sin copia de seguridad, el clúster olvida todo lo que debería estar corriendo. Hacer copias es obligatorio para quien gestiona su propio control plane.</p></section>
+<section class="st"><h3><span>Paso 5 · Concepto</span>Scheduler: quien reparte los turnos</h3>
+<p>Llegó un pod nuevo y nadie dijo dónde debe correr. El scheduler lo decide.</p>
+<p>Trabaja en dos rondas. Primero descarta los nodos que no sirven: sin memoria libre, sin el hardware necesario, bloqueados por alguna regla. Después puntúa los que quedan y elige el mejor, como un encargado que da la tarea al cocinero menos ocupado.</p>
+<p class="nt good"><b>Bueno saberlo:</b> El scheduler solo decide y anota la decisión. Quien arranca el pod de verdad es el nodo elegido.</p>
+<pre><code>kubectl get pods -o wide</code></pre></section>
+<section class="st"><h3><span>Paso 6 · Concepto</span>Controllers: el inspector que nunca duerme</h3>
+<p>Los controllers son un conjunto de pequeños inspectores. Cada uno vigila un tipo de cosa y compara lo que debería existir con lo que existe de verdad.</p>
+<p>Si la libreta dice «quiero 4 pods de la API» y solo existen 2, el inspector crea 2 más. Si hubiera 5, borraría 1. Este bucle de mirar, comparar y corregir se llama reconciliación.</p>
+<p class="nt key"><b>Idea clave:</b> Deseado distinto de real: el controller actúa. Deseado igual a real: no pasa nada. El bucle corre todo el tiempo, para siempre.</p></section>
+<section class="st"><h3><span>Paso 7 · Concepto</span>kubelet: el supervisor de cada máquina</h3>
+<p>Cada nodo tiene un supervisor llamado kubelet. Pregunta al API server qué pods deben correr en su máquina y se asegura de que estén en marcha.</p>
+<p>También hace health checks: cada cierto tiempo «toca» cada container para ver si está vivo y responde. Si uno no responde, lo reinicia.</p>
+<p class="nt good"><b>Bueno saberlo:</b> Los anillos verdes del diagrama son health checks: pequeñas preguntas de «¿estás bien?».</p>
+<pre><code>kubectl describe node node-1</code></pre></section>
+<section class="st"><h3><span>Paso 8 · Concepto</span>Container runtime: quien arranca los containers</h3>
+<p>Para arrancar un container, el nodo necesita la imagen, la receta. La descarga de un registry: un almacén de imágenes como Docker Hub o el de tu propia empresa.</p>
+<p>El trabajo pesado de descargar y ejecutar lo hace el container runtime, normalmente containerd. El kubelet solo da la orden.</p>
+<p class="nt warn"><b>Atención:</b> Descargar una imagen grande puede tardar decenas de segundos. Las imágenes ligeras hacen que el clúster reaccione más rápido.</p></section>
+<section class="st"><h3><span>Paso 9 · Concepto</span>Cada pod tiene su propia dirección</h3>
+<p>Cada pod recibe su propia dirección IP, como una extensión telefónica interna. Un pod puede llamar a otro en cualquier nodo sin saber en qué máquina está.</p>
+<p>La red del clúster monta esa fontanería, con ayuda de kube-proxy en cada nodo. Para ti, es como si todos los pods estuvieran en la misma sala.</p>
+<p class="nt key"><b>Idea clave:</b> La dirección de un pod cambia cuando se recrea. En la lección de Service verás cómo un nombre fijo lo resuelve.</p></section>
+<section class="st"><h3><span>Paso 10 · Compromiso</span>Compromiso: ¿y si la sala se cae?</h3>
+<p>El API server se detuvo. Curiosamente, la tienda sigue en línea: los pods que ya corrían siguen atendiendo, porque los nodos no necesitan la sala para hacer su trabajo.</p>
+<p>Pero nadie puede cambiar nada: no puedes actualizar, escalar ni recuperar un pod que muera. Por eso, en producción, el control plane corre en 3 copias.</p>
+<p class="nt warn"><b>Atención:</b> Una caída del control plane no tumba la app enseguida, pero deja al clúster sin nadie que arregle los problemas.</p></section>
+<section class="st"><h3><span>Paso 11 · Resumen</span>Resumen: quién hace qué</h3>
+<p>La sala decide, la cocina ejecuta y toda conversación pasa por el mostrador.</p>
+<p class="nt good"><b>Bueno saberlo:</b> Si usas Kubernetes gestionado rara vez tocarás el control plane. Pero saber quién hace qué ayuda mucho a la hora de buscar problemas.</p>
+<table><thead><tr><th>Pieza</th><th>Vive en</th><th>Qué hace</th></tr></thead><tbody><tr><td>API server</td><td>Control plane</td><td>Recibe y comprueba cada petición</td></tr><tr><td>etcd</td><td>Control plane</td><td>Guarda el estado del clúster</td></tr><tr><td>scheduler</td><td>Control plane</td><td>Elige un nodo para cada pod</td></tr><tr><td>controllers</td><td>Control plane</td><td>Corrigen deseado vs real</td></tr><tr><td>kubelet</td><td>Cada nodo</td><td>Arranca y vigila los pods</td></tr><tr><td>runtime</td><td>Cada nodo</td><td>Descarga imágenes, ejecuta containers</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=es#cluster-1">▶ Abrir la lección interactiva</a>
+<nav class="pn"><a href="../../../es/leccion/intro/" rel="prev">Lección anterior: ¿Por qué Kubernetes?</a><a href="../../../es/leccion/images/" rel="next">Lección siguiente: Imágenes de containers</a></nav>
+<p class="attr">Lecciones basadas en <a href="https://github.com/andrentfs/kubernetes-visual">Kubernetes Visual</a>, de André Luiz (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
+</main>
+</body>
+</html>
