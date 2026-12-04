@@ -5,14 +5,14 @@ All notable changes to this project. Format based on [Keep a Changelog](https://
 ## [Unreleased]
 
 ### Added — Ops Academy and Spanish
-- **The site becomes Ops Academy**, a DevOps learning platform. Kubernetes is the first course; Linux, Git, Docker and Terraform are listed as coming soon in a course catalogue at the top of the lesson menu. Title, logo, meta tags, Open Graph, JSON-LD, README and `package.json` renamed; the credit to André Luiz (Kubernetes Visual) stays in the header, the lesson pages, the JSON-LD (`isBasedOn`) and the READMEs.
+- **The site becomes Ops Academy**, a DevOps learning platform. Kubernetes is the first course; Linux, Git, Docker and Terraform are listed as coming soon in a course catalogue at the top of the lesson menu. Title, logo, meta tags, Open Graph, JSON-LD, README and `package.json` renamed; the credit to André Luiz (Kubernetes Visual, CC BY 4.0) is a single line at the bottom of the lesson menu and of each lesson page, plus the JSON-LD (`isBasedOn`), the READMEs and the licence files.
 - **Spanish (neutral, *tú*)** as a third language: all 27 lessons and 288 steps (`i18n/es.js`), diagram labels, captions, the CKA/CKAD/CKS pages, the KCNA and KCSA mock exams, and the simulated terminal (help, errors, YAML comments). New menu entry **ES · Español**; browsers in Spanish open the site in Spanish.
 - **Static lesson pages in Spanish** under `es/leccion/<id>/`, with `hreflang` and `og:locale:alternate` for the three languages; the sitemap now lists 82 URLs.
 - New `README.es.md`.
 
 ### Changed
 - Canonical URLs, sitemap and `robots.txt` point to `https://fosainversa.github.io/kubernetes-visual/`.
-- Credit label in the header now reads “original content by” (PT “conteúdo original de”, ES “contenido original de”).
+- The author badge and LinkedIn link were removed from the header; the licence credit line replaces them.
 - Tests cover Spanish: PT/EN/ES parity (including identical exam commands), certification texts, quiz questions, terminal messages, static pages and the language switch in the browser.
 
 ### Changed — live traffic in the diagrams

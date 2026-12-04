@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rede do cluster: CNI, Services e CoreDNS — Ops Academy · Kubernetes</title>
 <meta name="description" content="Como os pods se encontram: o modelo de rede, os tipos de Service, o DNS do cluster e a Gateway API. Lição do curso visual e interativo de Kubernetes.">
-<meta name="author" content="Ops Academy, based on Kubernetes Visual by André Luiz">
+<meta name="author" content="Ops Academy">
 <link rel="canonical" href="https://fosainversa.github.io/kubernetes-visual/licao/network/">
 <link rel="icon" href="https://fosainversa.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="pt-BR" href="https://fosainversa.github.io/kubernetes-visual/licao/network/">
@@ -40,7 +40,7 @@ h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#4a433c}
 .nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
 pre{background:#211e1b;color:#f3ede4;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
 table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d9cfc2;padding:.3rem .5rem;text-align:left}
-nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#6b6259}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}p.attr{margin-top:2rem;font-size:.8rem;color:#6b6259}p.attr a{color:inherit}small{color:#6b6259}
 </style>
 </head>
 <body>
@@ -105,6 +105,7 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <table><thead><tr><th>Tipo</th><th>Alcance</th></tr></thead><tbody><tr><td>ClusterIP</td><td>Só dentro do cluster</td></tr><tr><td>NodePort</td><td>Porta em cada node</td></tr><tr><td>LoadBalancer</td><td>IP público da nuvem</td></tr><tr><td>Headless</td><td>DNS direto para os pods</td></tr><tr><td>Gateway/Ingress</td><td>HTTP(S) por regras</td></tr></tbody></table></section>
 <a class="cta" href="../../?lang=pt#network-1">▶ Abrir a lição interativa</a>
 <nav class="pn"><a href="../../licao/service/" rel="prev">Lição anterior: Service e Ingress</a><a href="../../licao/netpol/" rel="next">Próxima lição: NetworkPolicy</a></nav>
+<p class="attr">Lições baseadas no <a href="https://github.com/andrentfs/kubernetes-visual">Kubernetes Visual</a>, de André Luiz (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
 </main>
 </body>
 </html>
