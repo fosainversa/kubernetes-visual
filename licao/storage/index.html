@@ -3,29 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Storage: volumes, PV, PVC e StorageClass — Kubernetes Visual</title>
+<title>Storage: volumes, PV, PVC e StorageClass — Ops Academy · Kubernetes</title>
 <meta name="description" content="Containers esquecem tudo ao reiniciar. Como guardar dados que sobrevivem a pods, reinícios e trocas de máquina. Lição do curso visual e interativo de Kubernetes.">
-<meta name="author" content="André Luiz">
-<link rel="canonical" href="https://andrentfs.github.io/kubernetes-visual/licao/storage/">
-<link rel="icon" href="https://andrentfs.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/storage/">
-<link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/storage/">
-<link rel="alternate" hreflang="x-default" href="https://andrentfs.github.io/kubernetes-visual/">
+<meta name="author" content="Ops Academy, based on Kubernetes Visual by André Luiz">
+<link rel="canonical" href="https://fosainversa.github.io/kubernetes-visual/licao/storage/">
+<link rel="icon" href="https://fosainversa.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="pt-BR" href="https://fosainversa.github.io/kubernetes-visual/licao/storage/">
+<link rel="alternate" hreflang="en" href="https://fosainversa.github.io/kubernetes-visual/en/lesson/storage/">
+<link rel="alternate" hreflang="es" href="https://fosainversa.github.io/kubernetes-visual/es/leccion/storage/">
+<link rel="alternate" hreflang="x-default" href="https://fosainversa.github.io/kubernetes-visual/">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="Kubernetes Visual">
+<meta property="og:site_name" content="Ops Academy">
 <meta property="og:title" content="Storage: volumes, PV, PVC e StorageClass">
 <meta property="og:description" content="Containers esquecem tudo ao reiniciar. Como guardar dados que sobrevivem a pods, reinícios e trocas de máquina.">
-<meta property="og:url" content="https://andrentfs.github.io/kubernetes-visual/licao/storage/">
-<meta property="og:image" content="https://andrentfs.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:url" content="https://fosainversa.github.io/kubernetes-visual/licao/storage/">
+<meta property="og:image" content="https://fosainversa.github.io/kubernetes-visual/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Storage: volumes, PV, PVC e StorageClass">
 <meta name="twitter:description" content="Containers esquecem tudo ao reiniciar. Como guardar dados que sobrevivem a pods, reinícios e trocas de máquina.">
-<meta name="twitter:image" content="https://andrentfs.github.io/kubernetes-visual/assets/og-image.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Storage: volumes, PV, PVC e StorageClass","description":"Containers esquecem tudo ao reiniciar. Como guardar dados que sobrevivem a pods, reinícios e trocas de máquina.","url":"https://andrentfs.github.io/kubernetes-visual/licao/storage/","inLanguage":"pt-BR","isAccessibleForFree":true,"timeRequired":"PT13M","educationalLevel":"Intermediário","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://andrentfs.github.io/kubernetes-visual/"}}</script>
+<meta name="twitter:image" content="https://fosainversa.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Storage: volumes, PV, PVC e StorageClass","description":"Containers esquecem tudo ao reiniciar. Como guardar dados que sobrevivem a pods, reinícios e trocas de máquina.","url":"https://fosainversa.github.io/kubernetes-visual/licao/storage/","inLanguage":"pt-BR","isAccessibleForFree":true,"timeRequired":"PT13M","educationalLevel":"Intermediário","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Ops Academy · Kubernetes","url":"https://fosainversa.github.io/kubernetes-visual/"}}</script>
 <style>
 body{margin:0;background:#f3ede4;color:#211e1b;font:16px/1.6 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
 main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
@@ -43,7 +45,7 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 </head>
 <body>
 <main>
-<p class="bc"><a href="../../?lang=pt">Kubernetes Visual</a> / Rodando apps · <a href="../../en/lesson/storage/" hreflang="en">English version</a></p>
+<p class="bc"><a href="../../?lang=pt">Ops Academy · Kubernetes</a> / Rodando apps · <a href="../../en/lesson/storage/" hreflang="en">English version</a> · <a href="../../es/leccion/storage/" hreflang="es">Versión en español</a></p>
 <h1>Storage: volumes, PV, PVC e StorageClass</h1>
 <p class="lede">Containers esquecem tudo ao reiniciar. Como guardar dados que sobrevivem a pods, reinícios e trocas de máquina.</p>
 <p class="chips"><span>13 min</span><span>Intermediário</span><span>12 passos</span></p>

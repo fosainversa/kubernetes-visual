@@ -5,6 +5,7 @@
 'use strict';
 const {LESSONS,OV,FILES,LS,FILEV,CMT_EN}=window.K8STERM_DATA||{};
 const REFV=(window.K8S_REF||{}).patch||'v1.37.0';
+const L3=(pt,en,es)=>LANG==='pt'?pt:LANG==='es'?(es??en):en;
 const T={
  pt:{title:'Terminal',sim:'simulado',disc:'Apenas um exemplo simulado para estudo: as respostas são geradas a partir do diagrama deste passo e não vêm de um cluster real. Nomes, IPs, horários e detalhes podem ser diferentes do que você verá no seu cluster.',try:'Experimente:',ph:'digite um comando kubectl e aperte Enter',run:'Rodar no terminal',clear:'limpar',step:'Passo',
   unknownCmd:c=>`# Este terminal simulado não conhece "${c}". Digite help para ver o que dá para rodar.`,
@@ -43,7 +44,26 @@ const T={
   shortcuts: k = kubectl · | grep · | grep -v · | base64 -d · clear · history
   ls · cat <file>.yaml (read-only) · in the troubleshooting lesson: systemctl, journalctl, crictl.
 # Output is an example, generated from what the diagram shows in this step.`,
-  watch:'# (-w keeps watching; here the simulation stops by itself)'}
+  watch:'# (-w keeps watching; here the simulation stops by itself)'},
+ es:{title:'Terminal',sim:'simulado',disc:'Solo un ejemplo simulado para estudiar: las respuestas se generan a partir del diagrama de este paso y no vienen de un clúster real. Los nombres, IP, horas y detalles pueden ser distintos de lo que verás en tu clúster.',try:'Prueba:',ph:'escribe un comando kubectl y pulsa Enter',run:'Ejecutar en el terminal',clear:'limpiar',step:'Paso',
+  unknownCmd:c=>`# Este terminal simulado no conoce "${c}". Escribe help para ver lo que puedes ejecutar.`,
+  unknownVerb:v=>`# Pista: el verbo "${v}" no está en la simulación. Escribe help.`,
+  help:`Comandos que entiende este terminal simulado:
+  kubectl get pods | deploy | rs | svc | endpoints | nodes | ingress
+              ds | sts | jobs | cronjobs | cm | secret | pv | pvc | sc
+              netpol | events | ns | all
+  kubectl describe pod | node | deploy | svc | cm | pvc | pv | netpol <nombre>
+  kubectl exec <pod> -- env | id | cat <archivo> | nc | wget | nslookup
+  kubectl logs <pod> [--previous] [-c <container>]
+  kubectl scale deploy <nombre> --replicas=N
+  kubectl delete pod <nombre>
+  kubectl run · create · apply · expose · patch · rollout · set image · top
+  opciones: -n <ns>  -A  -o wide|yaml|name  -l app=api  -w  --show-labels
+            --dry-run=client -o yaml
+  atajos: k = kubectl · | grep · | grep -v · | base64 -d · clear · history
+  ls · cat <archivo>.yaml (solo lectura) · en la lección de troubleshooting: systemctl, journalctl, crictl.
+# La salida es de ejemplo, generada a partir de lo que muestra el diagrama en este paso.`,
+  watch:'# (-w se queda observando; aquí la simulación se detiene sola)'}
 };
 
 /* ---------- small utils ---------- */
@@ -226,7 +246,7 @@ function getPods(s,f){
  if(f.all)list=[...sysPods(s),...list];else if(ns==='kube-system')list=sysPods(s);else list=list.filter(p=>p.ns===ns);
  if(f.l)list=list.filter(p=>matchSel(p.labels,f.l));
  if(f.rest[2]){const n=f.rest[2];const p=list.find(x=>x.name===n);if(!p)return err404('pods',n);list=[p]}
- if(!list.length)return{txt:`No resources found in ${f.all?'any':ns} namespace.`+(!f.ns&&!f.all&&others.length?`\n# ${LANG==='pt'?'Dica: os pods desta lição estão nos namespaces '+others.join(', ')+'. Use -A ou -n '+others[0]+'.':'Tip: this lesson’s pods are in the '+others.join(', ')+' namespaces. Use -A or -n '+others[0]+'.'}`:'')};
+ if(!list.length)return{txt:`No resources found in ${f.all?'any':ns} namespace.`+(!f.ns&&!f.all&&others.length?`\n# ${L3('Dica: os pods desta lição estão nos namespaces '+others.join(', ')+'. Use -A ou -n '+others[0]+'.','Tip: this lesson’s pods are in the '+others.join(', ')+' namespaces. Use -A or -n '+others[0]+'.','Pista: los pods de esta lección están en los namespaces '+others.join(', ')+'. Usa -A o -n '+others[0]+'.')}`:'')};
  if(f.o==='name')return{txt:list.map(p=>'pod/'+p.name).join('\n'),hi:list};
  if(f.o==='yaml'||f.o==='json')return{txt:list.map(p=>podYaml(s,p)).join('\n---\n'),hi:list};
  const wide=f.o==='wide';
@@ -286,7 +306,7 @@ function getCM(s,f,one){let L=[...s.cms];if(f.ns==='kube-system')L=[{name:'cored
  return{txt:table(L.map(c=>[c.name,Object.keys(c.data).length,c.name==='kube-root-ca.crt'?'30d':'3m']),['NAME','DATA','AGE']),hiE:L.map(c=>c.eid).filter(Boolean)}}
 function getSecret(s,f,one){let L=s.secrets;if(one){L=L.filter(x=>x.name===one);if(!L.length)return err404('secrets',one)}if(!L.length)return{txt:'No resources found in default namespace.'};
  const jp=/^jsonpath=\{\.data\.(.+)\}$/.exec(f.o||'');if(one&&jp){const k=jp[1].replace(/\\\./g,'.');const v=L[0].data[k];return{txt:v||'',hiE:[L[0].eid]}}
- if(one&&f.o==='yaml'){const c=L[0];return{txt:`apiVersion: v1\ndata:\n${Object.entries(c.data).map(([k,v])=>`  ${k}: ${v}`).join('\n')}\nkind: Secret\nmetadata:\n  name: ${c.name}\n  namespace: default\ntype: ${c.type}\n# ${LANG==='pt'?'base64 não é criptografia: echo czNuaDQ= | base64 -d':'base64 is not encryption: echo czNuaDQ= | base64 -d'}`,hiE:[c.eid]}}
+ if(one&&f.o==='yaml'){const c=L[0];return{txt:`apiVersion: v1\ndata:\n${Object.entries(c.data).map(([k,v])=>`  ${k}: ${v}`).join('\n')}\nkind: Secret\nmetadata:\n  name: ${c.name}\n  namespace: default\ntype: ${c.type}\n# ${L3('base64 não é criptografia: echo czNuaDQ= | base64 -d','base64 is not encryption: echo czNuaDQ= | base64 -d','base64 no es cifrado: echo czNuaDQ= | base64 -d')}`,hiE:[c.eid]}}
  return{txt:table(L.map(c=>[c.name,c.type,Object.keys(c.data).length,'2m']),['NAME','TYPE','DATA','AGE']),hiE:L.map(c=>c.eid)}}
 function describeCM(s,c){return`Name:         ${c.name}\nNamespace:    default\nLabels:       <none>\nAnnotations:  <none>\n\nData\n====\n${Object.entries(c.data).map(([k,v])=>`${k}:\n----\n${v}\n`).join('\n')}\nBinaryData\n====\n\nEvents:  <none>`}
 function describeSecret(s,c){return`Name:         ${c.name}\nNamespace:    default\nLabels:       <none>\nAnnotations:  <none>\n\nType:  ${c.type}\n\nData\n====\n${Object.entries(c.data).map(([k,v])=>`${k}:  ${atob(v).length} bytes`).join('\n')}`}
@@ -295,7 +315,7 @@ function describePVC(s,p){const ev=p.status==='Pending'?(p.wffc?[['Normal','Wait
  return[`Name:          ${p.name}`,`Namespace:     default`,`StorageClass:  ${p.sc}`,`Status:        ${p.status}`,`Volume:        ${p.vol}`,`Labels:        <none>`,`Capacity:      ${p.cap}`,`Access Modes:  ${p.mode}`,`VolumeMode:    Filesystem`,`Used By:       ${used.join(', ')||'<none>'}`,evT(ev)].join('\n')}
 function describePV(s,p){return[`Name:            ${p.name}`,`Labels:          <none>`,`StorageClass:    ${p.sc}`,`Status:          ${p.status}`,`Claim:           ${p.claim}`,`Reclaim Policy:  ${p.reclaim}`,`Access Modes:    ${p.mode}`,`VolumeMode:      Filesystem`,`Capacity:        ${p.cap}`,`Node Affinity:   ${p.zone?`\n  Required Terms:\n    Term 0:        topology.kubernetes.io/zone in [${p.zone}]`:'<none>'}`,`Source:\n    Type:              CSI (a Container Storage Interface (CSI) volume source)\n    Driver:            ebs.csi.aws.com\n    VolumeHandle:      vol-0${hs(p.name,15)}`,'Events:            <none>'].join('\n')}
 function getNetpol(s,f,one){let L=s.netpols;if(!f.all)L=L.filter(n=>n.ns===(f.ns||'default'));if(one){L=L.filter(n=>n.name===one);if(!L.length)return err404('networkpolicies.networking.k8s.io',one)}
- if(!L.length)return{txt:f.all?'No resources found':`No resources found in ${f.ns||'default'} namespace.`+(s.netpols.length&&!f.ns?`\n# ${LANG==='pt'?'Dica: as políticas desta lição estão em outros namespaces. Use -A ou -n dados.':'Tip: this lesson’s policies live in other namespaces. Use -A or -n dados.'}`:'')};
+ if(!L.length)return{txt:f.all?'No resources found':`No resources found in ${f.ns||'default'} namespace.`+(s.netpols.length&&!f.ns?`\n# ${L3('Dica: as políticas desta lição estão em outros namespaces. Use -A ou -n dados.','Tip: this lesson’s policies live in other namespaces. Use -A or -n dados.','Pista: las políticas de esta lección están en otros namespaces. Usa -A o -n dados.')}`:'')};
  return{txt:table(L.map(n=>[...(f.all?[n.ns]:[]),n.name,n.sel||'<none>','2m']),[...(f.all?['NAMESPACE']:[]),'NAME','POD-SELECTOR','AGE']),hiE:['pol']}}
 function describeNP(s,n){return[`Name:         ${n.name}`,`Namespace:    ${n.ns}`,`Created on:   ${rfc(ago(120))}`,`Labels:       <none>`,`Annotations:  <none>`,`Spec:`,`  PodSelector:     ${n.sel||'<none> (Allowing the specific traffic to all pods in this namespace)'}`,`  ${n.ing||'Not affecting ingress traffic'}`.replace(/\n/g,'\n  '),`  ${n.eg||'Not affecting egress traffic'}`.replace(/\n/g,'\n  '),`  Policy Types: ${n.types}`].join('\n')}
 function getGW(s,R){const g=s.gw;if(R==='gatewayclasses')return g.gc?{txt:table([['nginx','gateway.nginx.org/nginx-gateway-controller','True','3d']],['NAME','CONTROLLER','ACCEPTED','AGE']),hiE:[g.gc.id]}:{txt:'No resources found'};
@@ -325,7 +345,7 @@ function execCmd(s,f,argv){const i=argv.indexOf('--');const cmd=i>0?argv.slice(i
  if(c0==='cat'||c0==='ls'){const fp=cmd[1]||'';const files=s.so.files||{};if(c0==='ls'&&/\/etc\/config\/?$/.test(fp))return{txt:Object.keys(files).filter(k=>k.startsWith('/etc/config/')).map(k=>k.split('/').pop()).join('\n')||`ls: ${fp}: No such file or directory`,hi:[p]};if(files[fp]!=null)return{txt:files[fp],hi:[p]};if(fp==='/etc/resolv.conf')return{txt:`search ${p.ns}.svc.cluster.local svc.cluster.local cluster.local\nnameserver 10.96.0.10\noptions ndots:5`,hi:[p]};return{txt:`${c0}: can't open '${fp}': No such file or directory`,err:1}}
  if(/^(nc|wget|curl)$/.test(c0))return netTest(s,p,cmd);
  if(c0==='nslookup'){const r=dnsLookup(s,cmd[1]||'');return{...r,hi:[p]}}
- if(c0==='sh'||c0==='bash'||c0==='/bin/sh')return{txt:`# ${LANG==='pt'?'(simulado: sem shell interativo; passe o comando depois do --, ex.: kubectl exec '+p.name+' -- env)':'(simulated: no interactive shell; pass the command after --, e.g. kubectl exec '+p.name+' -- env)'}`};
+ if(c0==='sh'||c0==='bash'||c0==='/bin/sh')return{txt:`# ${L3('(simulado: sem shell interativo; passe o comando depois do --, ex.: kubectl exec '+p.name+' -- env)','(simulated: no interactive shell; pass the command after --, e.g. kubectl exec '+p.name+' -- env)','(simulado: sin shell interactiva; pasa el comando después de --, p. ej.: kubectl exec '+p.name+' -- env)')}`};
  if(c0==='date')return{txt:new Date().toUTCString()};
  return{txt:`sh: ${c0}: not found`,err:1}}
 
@@ -535,7 +555,7 @@ function del(s,f){const k=RT[f.rest[1]]||f.rest[1];let n=f.rest[2];if((f.rest[1]
  p.status='Terminating';p.ready=false;setTimeout(()=>{p.gone=1},2500);
  const out={txt:`pod "${n}" deleted`,hi:[p]};
  if(p.owner&&(p.owner.kind==='Deployment'||p.owner.kind==='DaemonSet'||p.owner.kind==='StatefulSet')){const nodes=s.nodes.filter(x=>x.ready&&x.name!=='controlplane');const r=p.owner.kind==='StatefulSet'?{...clone(p),status:'ContainerCreating',ready:false,age:'1s',restarts:0}:newPod(s,p.owner,p.lb,p.owner.kind==='DaemonSet'?p.node:nodes[hn(n,nodes.length)].name);s.pods.push(r);setTimeout(()=>{r.status='Running';r.ready=true;r.phase='Running';r.age='9s'},3500);
-  out.note=LANG==='pt'?`# O ${p.owner.kind} já está criando um substituto. Rode kubectl get pods de novo.`:`# The ${p.owner.kind} is already creating a replacement. Run kubectl get pods again.`}
+  out.note=L3(`# O ${p.owner.kind} já está criando um substituto. Rode kubectl get pods de novo.`,`# The ${p.owner.kind} is already creating a replacement. Run kubectl get pods again.`,`# El ${p.owner.kind} ya está creando un reemplazo. Ejecuta kubectl get pods de nuevo.`)}
  return out}
 
 /* ---------- troubleshooting shell extras ---------- */
@@ -557,7 +577,7 @@ function shellCmd(s,line){const so=s.so;
  if(/^(sudo )?journalctl .*kubelet/.test(line)){return{txt:so.kubelet==='dead'?`kubelet[48211]: E1126 16:52:40.118 run.go:72] "command failed" err="failed to load kubelet config file, path: /var/lib/kubelet/config.yml, error: open /var/lib/kubelet/config.yml: no such file or directory"
 systemd[1]: kubelet.service: Main process exited, code=exited, status=1/FAILURE
 systemd[1]: kubelet.service: Failed with result 'exit-code'.
-# Dica: o arquivo certo é /var/lib/kubelet/config.yaml (veja o drop-in 10-kubeadm.conf)`.replace('# Dica: o arquivo certo é','# '+(LANG==='pt'?'Dica: o arquivo certo é':'Tip: the right file is')).replace('(veja o drop-in','('+(LANG==='pt'?'veja o drop-in':'see the drop-in')):`kubelet[51022]: I1126 17:00:02.441 kubelet.go:2392] "Starting kubelet main sync loop"
+# Dica: o arquivo certo é /var/lib/kubelet/config.yaml (veja o drop-in 10-kubeadm.conf)`.replace('# Dica: o arquivo certo é','# '+(L3('Dica: o arquivo certo é','Tip: the right file is','Pista: el archivo correcto es'))).replace('(veja o drop-in','('+(L3('veja o drop-in','see the drop-in','mira el drop-in'))):`kubelet[51022]: I1126 17:00:02.441 kubelet.go:2392] "Starting kubelet main sync loop"
 kubelet[51022]: I1126 17:00:03.019 kubelet_node_status.go:76] "Successfully registered node" node="node-3"`,hiE:['k2']}}
  if(/^(sudo )?systemctl (restart|start) kubelet/.test(line))return{txt:''};
  if(/^(sudo )?crictl ps/.test(line)){const ex=so.apiExited;return{txt:table([
@@ -570,15 +590,15 @@ kubelet[51022]: I1126 17:00:03.019 kubelet_node_status.go:76] "Successfully regi
 E1126 17:02:01.311 run.go:72] "command failed" err="unknown flag: --etcd-servrs"`:'I1126 17:00:01.002 server.go:150] Version: v1.31.2',hiE:['sa']};
  if(/^(sudo )?cat \/etc\/kubernetes\/manifests\/kube-apiserver\.yaml/.test(line))return{txt:`    - --advertise-address=192.168.1.10\n    - --etcd-cafile=/etc/kubernetes/pki/etcd/ca.crt\n    - --${so.apiExited?'etcd-servrs':'etcd-servers'}=https://127.0.0.1:2379\n    - --secure-port=6443`};
  if(/^curl /.test(line)){const np=s.svcs.find(x=>x.type==='NodePort');const m=/:(\d{4,5})/.exec(line);return np&&m&&np.port.includes(':'+m[1])?{txt:'{"status":"ok","pod":"'+((s.pods.find(p=>p.lb==='api')||{}).name||'api')+'"}',hiE:s.nodes.map(n=>n.eid).filter(Boolean)}:{txt:`curl: (7) Failed to connect to ${(line.split('//')[1]||'').split(/[:/]/)[0]} port ${m?m[1]:80} after 3 ms: Couldn't connect to server`,err:1}}
- if(/^ssh /.test(line))return{txt:`Welcome to Ubuntu 24.04.1 LTS (GNU/Linux 6.8.0-48-generic x86_64)\n# ${LANG==='pt'?'(simulado: os comandos continuam aqui mesmo)':'(simulated: commands keep running here)'}`};
+ if(/^ssh /.test(line))return{txt:`Welcome to Ubuntu 24.04.1 LTS (GNU/Linux 6.8.0-48-generic x86_64)\n# ${L3('(simulado: os comandos continuam aqui mesmo)','(simulated: commands keep running here)','(simulado: los comandos siguen ejecutándose aquí)')}`};
  return null}
 
-function fileOf(lesson,name){let v=(FILEV[lesson]||{})[name];if(v==null){const ls=LS[lesson]||[];v=ls.includes(name)?FILES[name]:null}if(v!=null&&LANG==='en')CMT_EN.forEach(([a,b])=>{v=v.split(a).join(b)});return v}
-function ro(){return LANG==='pt'?'# Somente leitura: este arquivo é só para visualizar. Por ser uma simulação, não é possível alterá-lo.':'# Read-only: this file is just for viewing. Since this is a simulation, it can’t be changed.'}
+function fileOf(lesson,name){let v=(FILEV[lesson]||{})[name];if(v==null){const ls=LS[lesson]||[];v=ls.includes(name)?FILES[name]:null}if(v!=null&&LANG!=='pt')CMT_EN.forEach(([a,b,c])=>{v=v.split(a).join(LANG==='es'&&c?c:b)});return v}
+function ro(){return L3('# Somente leitura: este arquivo é só para visualizar. Por ser uma simulação, não é possível alterá-lo.','# Read-only: this file is just for viewing. Since this is a simulation, it can’t be changed.','# Solo lectura: este archivo es solo para verlo. Al ser una simulación, no se puede modificar.')}
 function fileCmd(s,line){const a=tok(line);const c=a[0];
  if(c==='ls'){const L=LS[s.lesson]||[];if(!L.length)return{txt:''};return{txt:a.includes('-l')?L.map(f=>`-rw-r--r-- 1 aluno aluno ${String(fileOf(s.lesson,f).length).padStart(5)} Nov 27 09:00 ${f}`).join('\n'):L.join('  ')}}
- if(/^(cat|more|less|head|tail|bat|view)$/.test(c)){const n=a.filter(x=>!/^-/.test(x))[1];if(!n)return{txt:`${c}: missing operand`,err:1};const t=fileOf(s.lesson,n.replace(/^\.\//,''));if(t==null)return{txt:`${c}: ${n}: No such file or directory`+((LS[s.lesson]||[]).length?`\n# ${LANG==='pt'?'Arquivos desta lição':'Files in this lesson'}: ${(LS[s.lesson]||[]).join(', ')}`:''),err:1};let out=t;if(c==='head')out=t.split('\n').slice(0,10).join('\n');return{txt:out,note:ro()}}
- if(/^(vi|vim|nano|emacs|code|sed|touch|rm|mv|cp|echo)$/.test(c)){if(c==='echo'&&!/>/.test(line))return{txt:line.replace(/^echo\s*/,'').replace(/^["']|["']$/g,'')};return{txt:'',note:LANG==='pt'?'# Não dá para alterar arquivos aqui: por ser uma simulação, os arquivos são somente leitura. Use cat para ver o conteúdo.':'# Files can’t be changed here: since this is a simulation, they are read-only. Use cat to view the content.'}}
+ if(/^(cat|more|less|head|tail|bat|view)$/.test(c)){const n=a.filter(x=>!/^-/.test(x))[1];if(!n)return{txt:`${c}: missing operand`,err:1};const t=fileOf(s.lesson,n.replace(/^\.\//,''));if(t==null)return{txt:`${c}: ${n}: No such file or directory`+((LS[s.lesson]||[]).length?`\n# ${L3('Arquivos desta lição','Files in this lesson','Archivos de esta lección')}: ${(LS[s.lesson]||[]).join(', ')}`:''),err:1};let out=t;if(c==='head')out=t.split('\n').slice(0,10).join('\n');return{txt:out,note:ro()}}
+ if(/^(vi|vim|nano|emacs|code|sed|touch|rm|mv|cp|echo)$/.test(c)){if(c==='echo'&&!/>/.test(line))return{txt:line.replace(/^echo\s*/,'').replace(/^["']|["']$/g,'')};return{txt:'',note:L3('# Não dá para alterar arquivos aqui: por ser uma simulação, os arquivos são somente leitura. Use cat para ver o conteúdo.','# Files can’t be changed here: since this is a simulation, they are read-only. Use cat to view the content.','# Aquí no se pueden modificar archivos: al ser una simulación, son de solo lectura. Usa cat para ver el contenido.')}}
  return null}
 
 /* ---------- main dispatcher ---------- */
@@ -608,11 +628,11 @@ function dispatch(s,verb,f,argv){const one=f.rest[2];
   const n=f.rest[2];let r;
   if(R==='pods'){r=getPods(s,{...f,rest:['get','pods',n].filter(Boolean)});if(f.w&&!r.err){const w=typeof s.so.watch==='function'?s.so.watch(s.pods):[];r.watch=[...w,T[LANG].watch]}}
   else if(R==='deployments')r=getDeps(s,f,n);else if(R==='replicasets')r=getRS(s,f);else if(R==='services')r=getSvc(s,f,n);else if(R==='endpoints')r=getEp(s,f,n);else if(R==='endpointslices')r=getEps(s,f,n);else if(R==='nodes')r=getNodes(s,f,n);else if(R==='ingress')r=getIng(s,f);else if(R==='daemonsets')r=getDS(s,f);else if(R==='statefulsets')r=getSTS(s);else if(R==='jobs')r=getJobs(s);else if(R==='cronjobs')r=getCJ(s);else if(R==='pvc')r=getPVC(s,f,n);else if(R==='events')r=getEvents(s);else if(R==='all')r=getAll(s,f);
-  else if(R==='leases')r=f.ns!=='kube-node-lease'?{txt:`No resources found in ${f.ns||'default'} namespace.\n# ${LANG==='pt'?'Dica: os leases dos nodes ficam no namespace kube-node-lease (-n kube-node-lease)':'Tip: node leases live in the kube-node-lease namespace (-n kube-node-lease)'}`}:{txt:table(s.nodes.map(n=>[n.name,n.name,n.ready?'30d':'30d']),['NAME','HOLDER','AGE'])+`\n# ${LANG==='pt'?'Cada kubelet renova o seu lease a cada 10 s. Veja: kubectl get lease node-1 -n kube-node-lease -o yaml':'Each kubelet renews its lease every 10 s. See: kubectl get lease node-1 -n kube-node-lease -o yaml'}`,hiE:s.nodes.map(n=>n.eid).filter(Boolean)};
+  else if(R==='leases')r=f.ns!=='kube-node-lease'?{txt:`No resources found in ${f.ns||'default'} namespace.\n# ${L3('Dica: os leases dos nodes ficam no namespace kube-node-lease (-n kube-node-lease)','Tip: node leases live in the kube-node-lease namespace (-n kube-node-lease)','Pista: los leases de los nodes están en el namespace kube-node-lease (-n kube-node-lease)')}`}:{txt:table(s.nodes.map(n=>[n.name,n.name,n.ready?'30d':'30d']),['NAME','HOLDER','AGE'])+`\n# ${L3('Cada kubelet renova o seu lease a cada 10 s. Veja: kubectl get lease node-1 -n kube-node-lease -o yaml','Each kubelet renews its lease every 10 s. See: kubectl get lease node-1 -n kube-node-lease -o yaml','Cada kubelet renueva su lease cada 10 s. Mira: kubectl get lease node-1 -n kube-node-lease -o yaml')}`,hiE:s.nodes.map(n=>n.eid).filter(Boolean)};
   else if(R==='namespaces'){let L=[['default','Active','30d','kubernetes.io/metadata.name=default'],['kube-node-lease','Active','30d','kubernetes.io/metadata.name=kube-node-lease'],['kube-public','Active','30d','kubernetes.io/metadata.name=kube-public'],['kube-system','Active','30d','kubernetes.io/metadata.name=kube-system'],...(s.so.nsList||[]).map(x=>[x[0],'Active','2d',x[1]||'kubernetes.io/metadata.name='+x[0]])];if(n)L=L.filter(x=>x[0]===n);if(!L.length)r=err404('namespaces',n);else r={txt:table(L.map(x=>f.labels?x:x.slice(0,3)),['NAME','STATUS','AGE',...(f.labels?['LABELS']:[])])}}
   else if(R==='pv')r=getPV(s,f,n);else if(R==='storageclasses')r=getSC(s);else if(R==='configmaps')r=getCM(s,f,n);else if(R==='secrets')r=getSecret(s,f,n);else if(R==='networkpolicies')r=getNetpol(s,f,n);else if(/^(gateways|gatewayclasses|httproutes)$/.test(R))r=getGW(s,R);
   if(R==='deployments'&&f.o==='yaml'&&!r.err){const t=fileOf(s.lesson,'deployment.yaml');if(t&&(!n||new RegExp('name: '+n+'\\n').test(t)))r={txt:t+`\nstatus:\n  replicas: ${(s.deps[n]||Object.values(s.deps)[0]||{replicas:3}).replicas}\n  readyReplicas: ${(s.deps[n]||Object.values(s.deps)[0]||{ready:3}).ready}`}}
-  if(r&&f.o==='yaml'&&!/^(pods|configmaps|secrets|deployments)$/.test(R)&&!r.err)r={...r,txt:`# (${LANG==='pt'?'simulado: YAML completo só para pods':'simulated: full YAML only for pods'})\n`+r.txt};
+  if(r&&f.o==='yaml'&&!/^(pods|configmaps|secrets|deployments)$/.test(R)&&!r.err)r={...r,txt:`# (${L3('simulado: YAML completo só para pods','simulated: full YAML only for pods','simulado: YAML completo solo para pods')})\n`+r.txt};
   return r}
  if(verb==='describe'){let k=f.rest[1]||'',n=f.rest[2];if(k.includes('/')){[k,n]=k.split('/')}const R=RT[k];if(!R)return{txt:`error: the server doesn't have a resource type "${k}"`,err:1};
   if(R==='pods'){if(!n){const L=s.pods.filter(p=>!p.gone);return{txt:L.map(p=>describePod(s,p)).join('\n\n\n'),hi:L}}const p=s.pods.find(x=>x.name===n&&!x.gone)||sysPods(s).find(x=>x.name===n);if(!p)return err404('pods',n);if(p.sys)return{txt:`Name:             ${p.name}\nNamespace:        kube-system\nNode:             controlplane/192.168.1.10\nStatus:           Running\nControlled By:    Node/controlplane\nEvents:           <none>`};return{txt:describePod(s,p),hi:[p]}}
@@ -626,7 +646,7 @@ function dispatch(s,verb,f,argv){const one=f.rest[2];
   if(R==='pv'){const c=pvList(s).find(x=>x.name===n)||(!n&&pvList(s)[0]);if(!c)return err404('persistentvolumes',n||'');return{txt:describePV(s,c),hiE:[c.eid].filter(Boolean)}}
   if(R==='networkpolicies'){const L=s.netpols.filter(x=>(!f.ns||x.ns===f.ns)&&(!n||x.name===n));if(!L.length)return err404('networkpolicies.networking.k8s.io',n||'');return{txt:L.map(x=>describeNP(s,x)).join('\n\n'),hiE:['pol']}}
   if(R==='storageclasses'){const c=s.scs[0];if(!c)return err404('storageclasses.storage.k8s.io',n||'');return{txt:`Name:                  ${c.name}\nIsDefaultClass:        Yes\nProvisioner:           ${c.prov}\nParameters:            type=gp3\nAllowVolumeExpansion:  ${c.exp?'True':'False'}\nReclaimPolicy:         ${c.reclaim}\nVolumeBindingMode:     ${c.bind}\nEvents:                <none>`,hiE:[c.eid]}}
-  return{txt:`# (${LANG==='pt'?'simulado: describe disponível para pod, node, deploy e svc':'simulated: describe is available for pod, node, deploy and svc'})`}}
+  return{txt:`# (${L3('simulado: describe disponível para pod, node, deploy e svc','simulated: describe is available for pod, node, deploy and svc','simulado: describe disponible para pod, node, deploy y svc')})`}}
  if(verb==='logs'&&f.l){if(/kube-dns/.test(f.l))return{txt:s.so.dnsDown?`.:53\n[INFO] plugin/reload: Running configuration SHA512 = 1b226df79860026c6a52e67daa10d7f0d57ec5b023288ec00c5e05f93523c894\nCoreDNS-1.11.3\nlinux/amd64, go1.21.11, a6338e9\n[FATAL] plugin/loop: Loop (127.0.0.1:47128 -> :53) detected for zone ".", see https://coredns.io/plugins/loop#troubleshooting. Query: "HINFO 5577006791947779410.8674665223082153551."`:`.:53\n[INFO] plugin/reload: Running configuration SHA512 = 1b226df79860026c6a52e67daa10d7f0d57ec5b023288ec00c5e05f93523c894\nCoreDNS-1.11.3\nlinux/amd64, go1.21.11, a6338e9`,hiE:['dns']};const L=s.pods.filter(p=>!p.gone&&matchSel(p.labels,f.l));if(!L.length)return{txt:'No resources found in default namespace.'};return{txt:L.map(p=>logsOf(s,p,f).txt).join('\n'),hi:L}}
  if(verb==='logs'){let n=f.rest[1];if(!n)return{txt:'error: expected \'logs [-f] [-p] (POD | TYPE/NAME) [-c CONTAINER]\'.',err:1};n=n.replace(/^(pod|pods|po)\//,'');
   if(/^(deploy|deployment)\//.test(n)){const d=n.split('/')[1];const p=s.pods.find(x=>x.owner?.name===d&&!x.gone);if(!p)return err404('deployments.apps',d);n=p.name;}
@@ -654,15 +674,15 @@ function dispatch(s,verb,f,argv){const one=f.rest[2];
   if(sub==='undo')return{txt:`deployment.apps/${n} rolled back`};if(sub==='restart')return{txt:`deployment.apps/${n} restarted`};if(sub==='pause')return{txt:`deployment.apps/${n} paused`};if(sub==='resume')return{txt:`deployment.apps/${n} resumed`};
   return{txt:'error: unknown rollout subcommand',err:1}}
  if(verb==='top')return top(s,f);
- if(verb==='edit')return{txt:'Edit cancelled, no changes made.',note:LANG==='pt'?'# Por ser uma simulação, não dá para editar recursos aqui. Use kubectl get <recurso> -o yaml para ver o conteúdo.':'# Since this is a simulation, resources can’t be edited here. Use kubectl get <resource> -o yaml to view the content.'};
- if(verb==='explain'){const k=f.rest[1]||'pod';return{txt:`KIND:       ${k.split('.')[0].replace(/^./,c=>c.toUpperCase())}\nVERSION:    v1\n\nFIELD: ${k} <Object>\n\nDESCRIPTION:\n    ${LANG==='pt'?'(simulado) Use kubectl explain para ver os campos de qualquer recurso sem sair do terminal.':'(simulated) Use kubectl explain to see any resource field without leaving the terminal.'}`}}
+ if(verb==='edit')return{txt:'Edit cancelled, no changes made.',note:L3('# Por ser uma simulação, não dá para editar recursos aqui. Use kubectl get <recurso> -o yaml para ver o conteúdo.','# Since this is a simulation, resources can’t be edited here. Use kubectl get <resource> -o yaml to view the content.','# Al ser una simulación, aquí no se pueden editar recursos. Usa kubectl get <recurso> -o yaml para ver el contenido.')};
+ if(verb==='explain'){const k=f.rest[1]||'pod';return{txt:`KIND:       ${k.split('.')[0].replace(/^./,c=>c.toUpperCase())}\nVERSION:    v1\n\nFIELD: ${k} <Object>\n\nDESCRIPTION:\n    ${L3('(simulado) Use kubectl explain para ver os campos de qualquer recurso sem sair do terminal.','(simulated) Use kubectl explain to see any resource field without leaving the terminal.','(simulado) Usa kubectl explain para ver los campos de cualquier recurso sin salir del terminal.')}`}}
  if(verb==='auth')return{txt:'yes'};
  if(verb==='version')return{txt:`Client Version: ${REFV}\nServer Version: ${REFV}`};
  if(verb==='cluster-info')return{txt:'Kubernetes control plane is running at https://192.168.1.10:6443\nCoreDNS is running at https://192.168.1.10:6443/api/v1/namespaces/kube-system/services/kube-dns:dns/proxy'};
  if(verb==='config')return{txt:/current-context/.test(argv.join(' '))?'kubernetes-admin@kubernetes':table([['*','kubernetes-admin@kubernetes','kubernetes','kubernetes-admin','']],['CURRENT','NAME','CLUSTER','AUTHINFO','NAMESPACE'])};
  if(verb==='api-resources')return{txt:table([['pods','po','v1','true','Pod'],['services','svc','v1','true','Service'],['deployments','deploy','apps/v1','true','Deployment'],['daemonsets','ds','apps/v1','true','DaemonSet'],['statefulsets','sts','apps/v1','true','StatefulSet'],['jobs','','batch/v1','true','Job'],['cronjobs','cj','batch/v1','true','CronJob'],['ingresses','ing','networking.k8s.io/v1','true','Ingress'],['nodes','no','v1','false','Node']],['NAME','SHORTNAMES','APIVERSION','NAMESPACED','KIND'])};
  if(verb==='exec')return execCmd(s,f,argv);
- if(verb==='exec-old')return{txt:/env/.test(argv.join(' '))?'PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin\nHOSTNAME='+(f.rest[1]||'pod'):`# ${LANG==='pt'?'(simulado: exec não abre shell aqui)':'(simulated: exec does not open a shell here)'}`};
+ if(verb==='exec-old')return{txt:/env/.test(argv.join(' '))?'PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin\nHOSTNAME='+(f.rest[1]||'pod'):`# ${L3('(simulado: exec não abre shell aqui)','(simulated: exec does not open a shell here)','(simulado: exec no abre una shell aquí)')}`};
  if(verb==='taint'){const k=f.rest[1],n=f.rest[2];if(!/^(node|nodes|no)$/.test(k||''))return{txt:'error: at least one taint update is required',err:1};const nd=s.nodes.find(x=>x.name===n);if(!nd)return err404('nodes',n||'');const t=f.rest[3]||'';if(!t)return{txt:'error: at least one taint update is required',err:1};return{txt:`node/${n} ${/-$/.test(t)?'untainted':'tainted'}`,hiE:[nd.eid].filter(Boolean)}}
  if(verb==='cordon'||verb==='uncordon'||verb==='drain'){const n=f.rest[1];const nd=s.nodes.find(x=>x.name===n);if(!nd)return err404('nodes',n||'');return{txt:verb==='drain'?`node/${n} cordoned\nevicting pod default/${(s.pods.find(p=>p.node===n)||{name:'api'}).name}\nnode/${n} drained`:`node/${n} ${verb}ed`,hiE:[nd.eid].filter(Boolean)}}
  return{txt:`error: unknown command "${verb}" for "kubectl"\n\nDid you mean this?\n\tget\n\tdescribe\n\tlogs\n`+T[LANG].unknownVerb(verb),err:1}}

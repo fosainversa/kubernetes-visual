@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seguridad del clúster: CIS, API, tokens, metadatos y TLS — Ops Academy · Kubernetes</title>
+<meta name="description" content="Cerrar las puertas que deja abiertas una instalación por defecto: CIS benchmark, acceso a la API, tokens, metadatos de la nube, TLS y binarios. Lección del curso visual e interactivo de Kubernetes.">
+<meta name="author" content="Ops Academy, based on Kubernetes Visual by André Luiz">
+<link rel="canonical" href="https://fosainversa.github.io/kubernetes-visual/es/leccion/hardening/">
+<link rel="icon" href="https://fosainversa.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="pt-BR" href="https://fosainversa.github.io/kubernetes-visual/licao/hardening/">
+<link rel="alternate" hreflang="en" href="https://fosainversa.github.io/kubernetes-visual/en/lesson/hardening/">
+<link rel="alternate" hreflang="es" href="https://fosainversa.github.io/kubernetes-visual/es/leccion/hardening/">
+<link rel="alternate" hreflang="x-default" href="https://fosainversa.github.io/kubernetes-visual/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ops Academy">
+<meta property="og:title" content="Seguridad del clúster: CIS, API, tokens, metadatos y TLS">
+<meta property="og:description" content="Cerrar las puertas que deja abiertas una instalación por defecto: CIS benchmark, acceso a la API, tokens, metadatos de la nube, TLS y binarios.">
+<meta property="og:url" content="https://fosainversa.github.io/kubernetes-visual/es/leccion/hardening/">
+<meta property="og:image" content="https://fosainversa.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Seguridad del clúster: CIS, API, tokens, metadatos y TLS">
+<meta name="twitter:description" content="Cerrar las puertas que deja abiertas una instalación por defecto: CIS benchmark, acceso a la API, tokens, metadatos de la nube, TLS y binarios.">
+<meta name="twitter:image" content="https://fosainversa.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Seguridad del clúster: CIS, API, tokens, metadatos y TLS","description":"Cerrar las puertas que deja abiertas una instalación por defecto: CIS benchmark, acceso a la API, tokens, metadatos de la nube, TLS y binarios.","url":"https://fosainversa.github.io/kubernetes-visual/es/leccion/hardening/","inLanguage":"es","isAccessibleForFree":true,"timeRequired":"PT14M","educationalLevel":"Avanzado","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Ops Academy · Kubernetes","url":"https://fosainversa.github.io/kubernetes-visual/"}}</script>
+<style>
+body{margin:0;background:#f3ede4;color:#211e1b;font:16px/1.6 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#6b6259}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#4a433c}
+.chips span{display:inline-block;border:1.5px solid #211e1b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#fffaf3}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#cfe7b9;color:#211e1b;border:2px solid #211e1b;border-radius:10px;box-shadow:3px 3px 0 #211e1b;text-decoration:none;font-weight:700}
+.st{background:#fffaf3;border:1.5px solid #d9cfc2;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#6b6259;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#211e1b;color:#f3ede4;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d9cfc2;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#6b6259}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=es">Ops Academy · Kubernetes</a> / Seguridad avanzada (CKS) · <a href="../../../licao/hardening/" hreflang="pt-BR">Versão em português</a> · <a href="../../../en/lesson/hardening/" hreflang="en">English version</a></p>
+<h1>Seguridad del clúster: CIS, API, tokens, metadatos y TLS</h1>
+<p class="lede">Cerrar las puertas que deja abiertas una instalación por defecto: CIS benchmark, acceso a la API, tokens, metadatos de la nube, TLS y binarios.</p>
+<p class="chips"><span>14 min</span><span>Avanzado</span><span>11 pasos</span></p>
+<a class="cta" href="../../../?lang=es#hardening-1">▶ Abrir la lección interactiva</a>
+<p><small>Esta es la versión en texto. La lección interactiva tiene el diagrama animado de cada paso.</small></p>
+<h2>Vas a aprender</h2>
+<ul><li>Ver la superficie de ataque del clúster</li><li>Ejecutar kube-bench y corregir un fallo</li><li>Editar el kube-apiserver sin perder el clúster</li><li>Restringir el acceso a la API y a los tokens</li><li>Bloquear el endpoint de metadatos de la nube</li><li>Configurar TLS en el Ingress y verificar binarios</li></ul>
+<h2>Paso a paso</h2>
+<section class="st"><h3><span>Paso 1 · Contexto</span>Por dónde se puede atacar un clúster</h3>
+<p>Un clúster recién instalado tiene varias puertas de entrada: el API server (6443), etcd (2379), el kubelet de cada nodo (10250) y, en la nube, el servicio de metadatos de la máquina (169.254.169.254).</p>
+<p>Esto es justo lo que evalúa el CKS: revisar cada una de esas puertas y dejar abierto solo lo necesario, siempre con autenticación.</p>
+<p class="nt key"><b>Idea clave:</b> La seguridad de Kubernetes va por capas: control plane, nodos, red, imágenes y lo que corre dentro de los containers.</p></section>
+<section class="st"><h3><span>Paso 2 · Concepto</span>kube-bench: el CIS Benchmark, automatizado</h3>
+<p>El CIS Kubernetes Benchmark es una lista de recomendaciones para el control plane, etcd, los nodos y las políticas. kube-bench ejecuta esas comprobaciones y marca cada punto como PASS, FAIL, WARN o INFO.</p>
+<p>kube-bench run --targets master revisa el control plane; --targets node revisa los nodos. Para cada FAIL muestra la corrección sugerida (remediation).</p>
+<p class="nt warn"><b>Atención:</b> La numeración de los puntos cambia entre versiones del benchmark. En el examen, busca el punto que cita la tarea y sigue la corrección que muestra el propio kube-bench.</p>
+<pre><code>kube-bench run --targets master</code></pre></section>
+<section class="st"><h3><span>Paso 3 · Solución</span>Corregir un punto fallido</h3>
+<p>Casi todas las correcciones son un flag en un manifiesto de static pod de /etc/kubernetes/manifests, o un campo en la configuración del kubelet (/var/lib/kubelet/config.yaml, seguido de systemctl restart kubelet).</p>
+<p>Un ejemplo habitual: --profiling=false en el kube-apiserver. Al guardar el manifiesto, el kubelet recrea el pod solo. Ejecuta kube-bench otra vez para ver el PASS.</p>
+
+<pre><code>vi /etc/kubernetes/manifests/kube-apiserver.yaml</code></pre></section>
+<section class="st"><h3><span>Paso 4 · Problema</span>Cuando la edición tumba la API</h3>
+<p>Una errata en el manifiesto y el kube-apiserver no arranca: kubectl deja de responder con connection refused.</p>
+<p>Sin la API, investiga en el nodo: crictl ps -a muestra el container que salió, y los logs están en /var/log/pods o en crictl logs &lt;id&gt;.</p>
+<p class="nt warn"><b>Atención:</b> Antes de editar, copia el manifiesto fuera de la carpeta (a /root, por ejemplo). El kubelet lee los archivos de esa carpeta, y una copia que se quede ahí puede convertirse en un segundo pod.</p>
+<pre><code>crictl ps -a | grep kube-apiserver</code></pre></section>
+<section class="st"><h3><span>Paso 5 · Concepto</span>Quién puede hablar con el API server</h3>
+<p>Las peticiones sin credenciales se convierten en el usuario system:anonymous. Comprueba que ningún RoleBinding o ClusterRoleBinding dé permisos a system:anonymous ni al grupo system:unauthenticated.</p>
+<p>En el kube-apiserver, --authorization-mode=Node,RBAC y el admission plugin NodeRestriction hacen que cada kubelet solo toque su propio Node y sus propios pods.</p>
+<p class="nt key"><b>Idea clave:</b> El kubelet también tiene una API (puerto 10250). En su configuración: authentication.anonymous.enabled: false y authorization.mode: Webhook.</p></section>
+<section class="st"><h3><span>Paso 6 · Solución</span>ServiceAccounts sin tokens innecesarios</h3>
+<p>Por defecto, cada pod recibe el token de su ServiceAccount montado en /var/run/secrets/kubernetes.io/serviceaccount. Si la app nunca habla con la API, ese token solo ayuda a un atacante.</p>
+<p>Desactívalo con automountServiceAccountToken: false en la ServiceAccount o en el pod. Y crea una ServiceAccount por app, solo con los permisos que use.</p>
+
+<pre><code>kubectl patch sa default -n loja -p '{&quot;automountServiceAccountToken&quot;:false}'</code></pre></section>
+<section class="st"><h3><span>Paso 7 · Problema</span>El endpoint de metadatos de la nube</h3>
+<p>En AWS, GCP y Azure, cualquier proceso de la máquina puede consultar 169.254.169.254 y obtener datos de la instancia, a veces incluso credenciales temporales de la nube.</p>
+<p>Un pod comprometido también puede llegar a esa dirección, porque su tráfico sale por el nodo.</p>
+<p class="nt warn"><b>Atención:</b> Con esas credenciales, el atacante sale del clúster y empieza a actuar en la cuenta de la nube.</p>
+<pre><code>kubectl exec app -- curl -s 169.254.169.254</code></pre></section>
+<section class="st"><h3><span>Paso 8 · Solución</span>Bloquear los metadatos con una NetworkPolicy</h3>
+<p>Una NetworkPolicy de egress permite ipBlock 0.0.0.0/0 con except: 169.254.169.254/32. Todo lo demás sigue accesible; solo queda fuera el endpoint de metadatos.</p>
+<p>Exime solo a los pods que de verdad necesitan los metadatos, como los propios agentes del proveedor de la nube.</p>
+
+<pre><code>kubectl apply -f deny-metadata.yaml</code></pre></section>
+<section class="st"><h3><span>Paso 9 · Solución</span>Ingress con TLS</h3>
+<p>El certificado y la clave viven en un Secret de tipo kubernetes.io/tls: kubectl create secret tls loja-tls --cert=tls.crt --key=tls.key.</p>
+<p>En el Ingress, spec.tls lista los hosts y el secretName. Entonces el controller sirve HTTPS con ese certificado.</p>
+<p class="nt warn"><b>Atención:</b> El host de spec.tls debe coincidir con las reglas y con el certificado. Si no, muchos controllers sirven un certificado por defecto.</p>
+<pre><code>kubectl create secret tls loja-tls --cert=tls.crt --key=tls.key</code></pre></section>
+<section class="st"><h3><span>Paso 10 · Concepto</span>Verificar los binarios de la plataforma</h3>
+<p>Antes de instalar o actualizar, comprueba que kubelet, kubeadm y kubectl son los oficiales. El proyecto publica los hashes: el CHANGELOG de cada versión lista el SHA512 de los paquetes, y dl.k8s.io tiene un archivo de hash junto a cada binario.</p>
+<p>Calcúlalo con sha512sum (o sha256sum) y compáralo con el valor publicado para tu versión y arquitectura. ¿Valor distinto? No lo uses.</p>
+
+<pre><code>sha512sum /usr/bin/kubelet</code></pre></section>
+<section class="st"><h3><span>Paso 11 · Resumen</span>Resumen: cerrar las puertas del clúster</h3>
+<p>Revisa el clúster con kube-bench y corrígelo capa a capa, haciendo siempre copia de lo que edites.</p>
+
+<table><thead><tr><th>Capa</th><th>Qué hacer</th></tr></thead><tbody><tr><td>Control plane</td><td>kube-bench y correcciones en los manifiestos</td></tr><tr><td>API</td><td>Node,RBAC, NodeRestriction, nada para anonymous</td></tr><tr><td>Tokens</td><td>automountServiceAccountToken: false</td></tr><tr><td>Metadatos</td><td>egress con except 169.254.169.254/32</td></tr><tr><td>Ingress</td><td>Secret tls + spec.tls</td></tr><tr><td>Binarios</td><td>Comprobar el hash publicado</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=es#hardening-1">▶ Abrir la lección interactiva</a>
+<nav class="pn"><a href="../../../es/leccion/tudo/" rel="prev">Lección anterior: Juntándolo todo</a><a href="../../../es/leccion/sistema/" rel="next">Lección siguiente: Hardening del sistema: host, puertos, AppArmor y seccomp</a></nav>
+</main>
+</body>
+</html>

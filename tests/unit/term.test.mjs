@@ -77,7 +77,7 @@ test('Secret: jsonpath + base64 -d revela o valor', () => {
   assert.equal(run("kubectl get secret db-cred -o jsonpath='{.data.password}' | base64 -d").txt, 's3nh4');
 });
 
-test('cat de arquivo é somente leitura (PT e EN)', () => {
+test('cat de arquivo é somente leitura (PT, EN e ES)', () => {
   load([], { lang: 'pt' });
   const pt = run('cat deployment.yaml');
   assert.match(pt.txt, /kind: Deployment/);
@@ -85,6 +85,9 @@ test('cat de arquivo é somente leitura (PT e EN)', () => {
   load([], { lang: 'en' });
   assert.match(run('cat deployment.yaml').note, /Read-only/);
   assert.match(run('vim deployment.yaml').note, /read-only/);
+  load([], { lang: 'es' });
+  assert.match(run('cat deployment.yaml').note, /Solo lectura/);
+  assert.match(run('vim deployment.yaml').note, /solo lectura/);
 });
 
 test('dry-run gera YAML de Deployment', () => {

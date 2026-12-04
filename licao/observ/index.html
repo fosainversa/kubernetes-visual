@@ -3,29 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Observabilidade e debug — Kubernetes Visual</title>
+<title>Observabilidade e debug — Ops Academy · Kubernetes</title>
 <meta name="description" content="Ver o que o app está fazendo: logs, eventos, métricas, comandos dentro do pod e as mudanças de API. Lição do curso visual e interativo de Kubernetes.">
-<meta name="author" content="André Luiz">
-<link rel="canonical" href="https://andrentfs.github.io/kubernetes-visual/licao/observ/">
-<link rel="icon" href="https://andrentfs.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/observ/">
-<link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/observ/">
-<link rel="alternate" hreflang="x-default" href="https://andrentfs.github.io/kubernetes-visual/">
+<meta name="author" content="Ops Academy, based on Kubernetes Visual by André Luiz">
+<link rel="canonical" href="https://fosainversa.github.io/kubernetes-visual/licao/observ/">
+<link rel="icon" href="https://fosainversa.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="pt-BR" href="https://fosainversa.github.io/kubernetes-visual/licao/observ/">
+<link rel="alternate" hreflang="en" href="https://fosainversa.github.io/kubernetes-visual/en/lesson/observ/">
+<link rel="alternate" hreflang="es" href="https://fosainversa.github.io/kubernetes-visual/es/leccion/observ/">
+<link rel="alternate" hreflang="x-default" href="https://fosainversa.github.io/kubernetes-visual/">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="Kubernetes Visual">
+<meta property="og:site_name" content="Ops Academy">
 <meta property="og:title" content="Observabilidade e debug">
 <meta property="og:description" content="Ver o que o app está fazendo: logs, eventos, métricas, comandos dentro do pod e as mudanças de API.">
-<meta property="og:url" content="https://andrentfs.github.io/kubernetes-visual/licao/observ/">
-<meta property="og:image" content="https://andrentfs.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:url" content="https://fosainversa.github.io/kubernetes-visual/licao/observ/">
+<meta property="og:image" content="https://fosainversa.github.io/kubernetes-visual/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Observabilidade e debug">
 <meta name="twitter:description" content="Ver o que o app está fazendo: logs, eventos, métricas, comandos dentro do pod e as mudanças de API.">
-<meta name="twitter:image" content="https://andrentfs.github.io/kubernetes-visual/assets/og-image.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Observabilidade e debug","description":"Ver o que o app está fazendo: logs, eventos, métricas, comandos dentro do pod e as mudanças de API.","url":"https://andrentfs.github.io/kubernetes-visual/licao/observ/","inLanguage":"pt-BR","isAccessibleForFree":true,"timeRequired":"PT12M","educationalLevel":"Intermediário","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://andrentfs.github.io/kubernetes-visual/"}}</script>
+<meta name="twitter:image" content="https://fosainversa.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Observabilidade e debug","description":"Ver o que o app está fazendo: logs, eventos, métricas, comandos dentro do pod e as mudanças de API.","url":"https://fosainversa.github.io/kubernetes-visual/licao/observ/","inLanguage":"pt-BR","isAccessibleForFree":true,"timeRequired":"PT12M","educationalLevel":"Intermediário","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Ops Academy · Kubernetes","url":"https://fosainversa.github.io/kubernetes-visual/"}}</script>
 <style>
 body{margin:0;background:#f3ede4;color:#211e1b;font:16px/1.6 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
 main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
@@ -43,7 +45,7 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 </head>
 <body>
 <main>
-<p class="bc"><a href="../../?lang=pt">Kubernetes Visual</a> / Operação · <a href="../../en/lesson/observ/" hreflang="en">English version</a></p>
+<p class="bc"><a href="../../?lang=pt">Ops Academy · Kubernetes</a> / Operação · <a href="../../en/lesson/observ/" hreflang="en">English version</a> · <a href="../../es/leccion/observ/" hreflang="es">Versión en español</a></p>
 <h1>Observabilidade e debug</h1>
 <p class="lede">Ver o que o app está fazendo: logs, eventos, métricas, comandos dentro do pod e as mudanças de API.</p>
 <p class="chips"><span>12 min</span><span>Intermediário</span><span>10 passos</span></p>

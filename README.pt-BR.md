@@ -1,10 +1,10 @@
-# Kubernetes Visual
+# Ops Academy
 
-🇧🇷 Português · [🇺🇸 English](README.md)
+🇧🇷 Português · [🇺🇸 English](README.md) · [🇪🇸 Español](README.es.md)
 
-Curso interativo e visual sobre Kubernetes, em português (Brasil) e inglês. Cada conceito é um diagrama isométrico animado que você avança passo a passo, com terminal `kubectl` simulado, um simulador de falha de node (derrube nodes, volte no tempo, mude os tempos), simulados de KCNA e KCSA e trilhas para as provas CKA, CKAD e CKS.
+Plataforma gratuita, visual e interativa para aprender DevOps. O primeiro curso é **Kubernetes**, em português (Brasil), inglês e espanhol; Linux, Git, Docker e Terraform vêm em seguida, no mesmo motor. Cada conceito é um diagrama isométrico animado que você avança passo a passo, com terminal `kubectl` simulado, um simulador de falha de node (derrube nodes, volte no tempo, mude os tempos), simulados de KCNA e KCSA e trilhas para as provas CKA, CKAD e CKS.
 
-**No ar:** https://andrentfs.github.io/kubernetes-visual/
+**No ar:** https://fosainversa.github.io/kubernetes-visual/
 
 ![Lição “Quando um node cai” servida pelo container de preview](docs/img/preview-docker.png)
 
@@ -14,7 +14,7 @@ O desenvolvimento é orientado a Docker ([ADR-001](docs/adr/ADR-001-docker-first
 
 ```bash
 make up        # site em http://localhost:8082 — lê os arquivos da pasta: edite e recarregue
-make test      # testes unitários + paridade PT/EN + E2E (Playwright/Chromium)
+make test      # testes unitários + paridade PT/EN/ES + E2E (Playwright/Chromium)
 make shell     # terminal dentro do container de desenvolvimento
 make preview   # imagem fechada, igual ao que vai publicado, em http://localhost:8081
 make down      # para tudo
@@ -44,7 +44,7 @@ Se mudar o `package.json`, rode `make clean` para recriar o volume de `node_modu
 | Unitários | `tests/unit/` (`node:test`) | Motor do terminal simulado; motor de simulação e modelo de falha de node; dados de certificação; SEO; cenas × textos; páginas por lição atualizadas; checagem rápida dos YAMLs |
 | Manifestos (CI) | `tests/tools/extract-manifests.mjs` + kubeconform | Os 28 YAMLs de exemplo contra o schema da versão de referência ([ADR-006](docs/adr/ADR-006-kubeconform.md)) |
 | Links (CI) | lychee | Links dos documentos `.md` |
-| Paridade PT/EN | `tests/tools/i18n-parity.mjs` | Mesmas chaves, lições, passos, campos e legendas nos dois idiomas |
+| Paridade PT/EN/ES | `tests/tools/i18n-parity.mjs` | Mesmas chaves, lições, passos, campos e legendas nos três idiomas |
 | E2E | `tests/e2e/` (Playwright) | Todos os passos nos dois idiomas sem erro e sem seta atravessando bloco; terminal; abas CKA/CKAD/CKS; idioma; teclado; layout desktop e celular |
 
 ## Estrutura
@@ -55,9 +55,9 @@ Se mudar o `package.json`, rode `make clean` para recriar o volume de `node_modu
 | `css/app.css` | Estilos |
 | `data/scenes.js` | Cenas de cada lição (iguais nos dois idiomas) |
 | `data/certs.js` | Domínios e competências CKA/CKAD/CKS |
-| `i18n/pt.js`, `i18n/en.js` | Textos (só o idioma em uso é baixado) |
+| `i18n/pt.js`, `i18n/en.js`, `i18n/es.js` | Textos (só o idioma em uso é baixado) |
 | `i18n/labels.js` | Rótulos dos diagramas, nos dois idiomas ([ADR-003](docs/adr/ADR-003-lazy-language.md)) |
-| `licao/`, `en/lesson/` | Páginas estáticas por lição, geradas por `scripts/gen-lesson-pages.mjs` ([ADR-005](docs/adr/ADR-005-lesson-pages.md)) |
+| `licao/`, `en/lesson/`, `es/leccion/` | Páginas estáticas por lição, geradas por `scripts/gen-lesson-pages.mjs` ([ADR-005](docs/adr/ADR-005-lesson-pages.md)) |
 | `js/geometry.js` · `content.js` · `renderer.js` · `ui.js` | Motor isométrico e interface ([ADR-002](docs/adr/ADR-002-file-structure.md)) |
 | `js/quiz/`, `data/quiz/` | Simulados KCNA e KCSA, carregados sob demanda |
 | `js/sim/` | Simuladores, carregados sob demanda: `engine.js` (relógio, [ADR-004](docs/adr/ADR-004-simulation-engine.md)), `nodefail.js` (modelo), `ui.js` (tela) |
@@ -75,6 +75,10 @@ O GitHub Pages publica a raiz da branch `main`. O site é estático e não tem e
 - [Como criar uma lição](docs/guides/NEW_LESSON.md) · [Como fazer diagramas e animações](docs/guides/ANIMATIONS.md)
 - [Como contribuir](CONTRIBUTING.md) · [Código de conduta](CODE_OF_CONDUCT.md) · [Segurança](SECURITY.md)
 - [Medições do Lighthouse](docs/lighthouse/README.md)
+
+## Créditos
+
+A Ops Academy é construída sobre o [Kubernetes Visual](https://github.com/andrentfs/kubernetes-visual), de [André Luiz](https://www.linkedin.com/in/andrentfs): o motor isométrico, as lições de Kubernetes e os textos em português e inglês são trabalho dele. A tradução para o espanhol e as mudanças da Ops Academy são adaptações sob as mesmas licenças.
 
 ## Licença
 

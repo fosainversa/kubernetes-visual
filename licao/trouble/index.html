@@ -3,29 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Troubleshooting de cluster — Kubernetes Visual</title>
+<title>Troubleshooting de cluster — Ops Academy · Kubernetes</title>
 <meta name="description" content="O domínio que mais pesa na CKA: achar o problema com método, do pod ao node e ao control plane. Lição do curso visual e interativo de Kubernetes.">
-<meta name="author" content="André Luiz">
-<link rel="canonical" href="https://andrentfs.github.io/kubernetes-visual/licao/trouble/">
-<link rel="icon" href="https://andrentfs.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/trouble/">
-<link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/trouble/">
-<link rel="alternate" hreflang="x-default" href="https://andrentfs.github.io/kubernetes-visual/">
+<meta name="author" content="Ops Academy, based on Kubernetes Visual by André Luiz">
+<link rel="canonical" href="https://fosainversa.github.io/kubernetes-visual/licao/trouble/">
+<link rel="icon" href="https://fosainversa.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="pt-BR" href="https://fosainversa.github.io/kubernetes-visual/licao/trouble/">
+<link rel="alternate" hreflang="en" href="https://fosainversa.github.io/kubernetes-visual/en/lesson/trouble/">
+<link rel="alternate" hreflang="es" href="https://fosainversa.github.io/kubernetes-visual/es/leccion/trouble/">
+<link rel="alternate" hreflang="x-default" href="https://fosainversa.github.io/kubernetes-visual/">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="Kubernetes Visual">
+<meta property="og:site_name" content="Ops Academy">
 <meta property="og:title" content="Troubleshooting de cluster">
 <meta property="og:description" content="O domínio que mais pesa na CKA: achar o problema com método, do pod ao node e ao control plane.">
-<meta property="og:url" content="https://andrentfs.github.io/kubernetes-visual/licao/trouble/">
-<meta property="og:image" content="https://andrentfs.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:url" content="https://fosainversa.github.io/kubernetes-visual/licao/trouble/">
+<meta property="og:image" content="https://fosainversa.github.io/kubernetes-visual/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Troubleshooting de cluster">
 <meta name="twitter:description" content="O domínio que mais pesa na CKA: achar o problema com método, do pod ao node e ao control plane.">
-<meta name="twitter:image" content="https://andrentfs.github.io/kubernetes-visual/assets/og-image.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Troubleshooting de cluster","description":"O domínio que mais pesa na CKA: achar o problema com método, do pod ao node e ao control plane.","url":"https://andrentfs.github.io/kubernetes-visual/licao/trouble/","inLanguage":"pt-BR","isAccessibleForFree":true,"timeRequired":"PT14M","educationalLevel":"Intermediário","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://andrentfs.github.io/kubernetes-visual/"}}</script>
+<meta name="twitter:image" content="https://fosainversa.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Troubleshooting de cluster","description":"O domínio que mais pesa na CKA: achar o problema com método, do pod ao node e ao control plane.","url":"https://fosainversa.github.io/kubernetes-visual/licao/trouble/","inLanguage":"pt-BR","isAccessibleForFree":true,"timeRequired":"PT14M","educationalLevel":"Intermediário","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Ops Academy · Kubernetes","url":"https://fosainversa.github.io/kubernetes-visual/"}}</script>
 <style>
 body{margin:0;background:#f3ede4;color:#211e1b;font:16px/1.6 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
 main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
@@ -43,7 +45,7 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 </head>
 <body>
 <main>
-<p class="bc"><a href="../../?lang=pt">Kubernetes Visual</a> / Administração do cluster · <a href="../../en/lesson/trouble/" hreflang="en">English version</a></p>
+<p class="bc"><a href="../../?lang=pt">Ops Academy · Kubernetes</a> / Administração do cluster · <a href="../../en/lesson/trouble/" hreflang="en">English version</a> · <a href="../../es/leccion/trouble/" hreflang="es">Versión en español</a></p>
 <h1>Troubleshooting de cluster</h1>
 <p class="lede">O domínio que mais pesa na CKA: achar o problema com método, do pod ao node e ao control plane.</p>
 <p class="chips"><span>14 min</span><span>Intermediário</span><span>11 passos</span></p>

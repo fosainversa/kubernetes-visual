@@ -443,3 +443,12 @@ body.vcert .app,body.vcert .mnav,body.vcert #menu,body.vcert .prog{display:none!
 @keyframes fx-fail{0%{opacity:1;transform:scale(.7)}45%{opacity:1;transform:scale(1.2)}to{opacity:0;transform:scale(2.2)}}
 @keyframes fx-x{0%,45%{opacity:1}to{opacity:0}}
 #motionB[aria-pressed="true"]{background:var(--green)}
+
+/* Ops Academy: catálogo de cursos no topo do menu */
+.catalog{margin:2px 4px 12px;padding-bottom:10px;border-bottom:1.5px dashed var(--line,rgba(0,0,0,.18))}
+.catalog .cath{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.catalog ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.catalog li{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;border:1.5px solid var(--ink)}
+.catalog li.on{background:#326ce5;color:#fff}
+.catalog li.soon{opacity:.6;border-style:dashed}
+.catalog li.catsoon{border:0;padding:3px 2px;font-size:11px;font-weight:500;color:var(--muted)}

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Troubleshooting del clúster — Ops Academy · Kubernetes</title>
+<meta name="description" content="El dominio con más peso del CKA: encontrar el problema con método, del pod al nodo y al control plane. Lección del curso visual e interactivo de Kubernetes.">
+<meta name="author" content="Ops Academy, based on Kubernetes Visual by André Luiz">
+<link rel="canonical" href="https://fosainversa.github.io/kubernetes-visual/es/leccion/trouble/">
+<link rel="icon" href="https://fosainversa.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="pt-BR" href="https://fosainversa.github.io/kubernetes-visual/licao/trouble/">
+<link rel="alternate" hreflang="en" href="https://fosainversa.github.io/kubernetes-visual/en/lesson/trouble/">
+<link rel="alternate" hreflang="es" href="https://fosainversa.github.io/kubernetes-visual/es/leccion/trouble/">
+<link rel="alternate" hreflang="x-default" href="https://fosainversa.github.io/kubernetes-visual/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ops Academy">
+<meta property="og:title" content="Troubleshooting del clúster">
+<meta property="og:description" content="El dominio con más peso del CKA: encontrar el problema con método, del pod al nodo y al control plane.">
+<meta property="og:url" content="https://fosainversa.github.io/kubernetes-visual/es/leccion/trouble/">
+<meta property="og:image" content="https://fosainversa.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Troubleshooting del clúster">
+<meta name="twitter:description" content="El dominio con más peso del CKA: encontrar el problema con método, del pod al nodo y al control plane.">
+<meta name="twitter:image" content="https://fosainversa.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Troubleshooting del clúster","description":"El dominio con más peso del CKA: encontrar el problema con método, del pod al nodo y al control plane.","url":"https://fosainversa.github.io/kubernetes-visual/es/leccion/trouble/","inLanguage":"es","isAccessibleForFree":true,"timeRequired":"PT14M","educationalLevel":"Intermedio","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Ops Academy · Kubernetes","url":"https://fosainversa.github.io/kubernetes-visual/"}}</script>
+<style>
+body{margin:0;background:#f3ede4;color:#211e1b;font:16px/1.6 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#6b6259}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#4a433c}
+.chips span{display:inline-block;border:1.5px solid #211e1b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#fffaf3}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#cfe7b9;color:#211e1b;border:2px solid #211e1b;border-radius:10px;box-shadow:3px 3px 0 #211e1b;text-decoration:none;font-weight:700}
+.st{background:#fffaf3;border:1.5px solid #d9cfc2;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#6b6259;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#211e1b;color:#f3ede4;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d9cfc2;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#6b6259}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=es">Ops Academy · Kubernetes</a> / Administración del clúster · <a href="../../../licao/trouble/" hreflang="pt-BR">Versão em português</a> · <a href="../../../en/lesson/trouble/" hreflang="en">English version</a></p>
+<h1>Troubleshooting del clúster</h1>
+<p class="lede">El dominio con más peso del CKA: encontrar el problema con método, del pod al nodo y al control plane.</p>
+<p class="chips"><span>14 min</span><span>Intermedio</span><span>11 pasos</span></p>
+<a class="cta" href="../../../?lang=es#trouble-1">▶ Abrir la lección interactiva</a>
+<p><small>Esta es la versión en texto. La lección interactiva tiene el diagrama animado de cada paso.</small></p>
+<h2>Vas a aprender</h2>
+<ul><li>Seguir una rutina de investigación fija</li><li>Resolver ImagePullBackOff, Pending y CrashLoopBackOff</li><li>Encontrar Services sin endpoints</li><li>Recuperar un nodo NotReady</li><li>Recuperar el control plane con crictl y los manifiestos</li></ul>
+<h2>Paso a paso</h2>
+<section class="st"><h3><span>Paso 1 · Contexto</span>Una rutina para cualquier problema</h3>
+<p>Bajo presión, sigue siempre el mismo orden: kubectl get para ver el estado, describe para leer los eventos, logs para ver qué dijo la app.</p>
+<p>Si el problema es el propio clúster, baja un nivel: el nodo (kubelet, runtime) y, por último, los componentes del control plane.</p>
+<p class="nt key"><b>Idea clave:</b> El STATUS del pod ya te dice por dónde empezar: Pending es scheduling, ImagePullBackOff es la imagen, CrashLoopBackOff es la app o su configuración.</p>
+<pre><code>kubectl get pods -A | grep -v Running</code></pre></section>
+<section class="st"><h3><span>Paso 2 · Problema</span>ImagePullBackOff: la imagen no llegó</h3>
+<p>El nodo no pudo descargar la imagen. describe muestra el motivo en los eventos: nombre o tag equivocado (nginx:1.2O, con la letra O), un registry privado sin login o el registry caído.</p>
+<p>Corrige la imagen en el Deployment (kubectl set image) o crea el Secret del registry y añádelo a imagePullSecrets.</p>
+<p class="nt warn"><b>Atención:</b> Lee la sección Events del describe. El mensaje exacto (not found, unauthorized) ya muestra la causa.</p>
+<pre><code>kubectl describe pod web</code></pre></section>
+<section class="st"><h3><span>Paso 3 · Problema</span>Pending: nadie aceptó el pod</h3>
+<p>Un pod en Pending no se ha programado. describe muestra FailedScheduling y el motivo: Insufficient cpu o memory, un nodo con taint sin toleration, un nodeSelector que ningún nodo cumple o un PVC que no se unió.</p>
+<p>La solución depende del motivo: bajar los requests, liberar espacio, corregir la label o la toleration, o arreglar el PVC.</p>
+<p class="nt good"><b>Bueno saberlo:</b> «0/3 nodes are available: 3 Insufficient cpu» significa que los 3 nodos se descartaron por el mismo motivo.</p></section>
+<section class="st"><h3><span>Paso 4 · Problema</span>CrashLoopBackOff: la app arranca y muere</h3>
+<p>El container arranca y sale enseguida, una y otra vez. El log actual puede estar vacío; usa kubectl logs --previous para ver la ejecución que falló.</p>
+<p>El exit code del describe ayuda: 137 es muerte por falta de memoria (OOMKilled) o por un kill; 1 suele ser un error de la app; un comando o argumento equivocado también aparece aquí.</p>
+
+<table><thead><tr><th>Exit code</th><th>Causa habitual</th></tr></thead><tbody><tr><td>0</td><td>El comando terminó (¿falta un bucle?)</td></tr><tr><td>1</td><td>Error de la aplicación</td></tr><tr><td>127</td><td>Comando no encontrado</td></tr><tr><td>137</td><td>Matado: OOM o kill</td></tr></tbody></table>
+<pre><code>kubectl logs api-7d9 --previous</code></pre></section>
+<section class="st"><h3><span>Paso 5 · Problema</span>Un Service sin endpoints</h3>
+<p>Los pods están Running, pero nadie llega al Service. kubectl get endpointslices -l kubernetes.io/service-name=web muestra la columna ENDPOINTS vacía (&lt;unset&gt;).</p>
+<p>Casi siempre es el selector: el Service busca app=wbe y los pods tienen app=web. Revisa también el targetPort (el puerto del container) y si los pods pasan la readiness.</p>
+<p class="nt warn"><b>Atención:</b> Compara kubectl describe svc (Selector, TargetPort) con kubectl get pods --show-labels.</p>
+<pre><code>kubectl get endpointslices -l kubernetes.io/service-name=web</code></pre></section>
+<section class="st"><h3><span>Paso 6 · Problema</span>Nodo NotReady</h3>
+<p>node-3 aparece como NotReady en kubectl get nodes. Sin noticias del kubelet, el control plane deja de enviarle pods.</p>
+<p>Entra en el nodo (ssh) y revisa el kubelet: systemctl status kubelet. Puede estar parado, sin poder hablar con el runtime o mal configurado.</p>
+<p class="nt warn"><b>Atención:</b> En el examen el kubelet suele estar parado o deshabilitado a propósito. systemctl enable --now kubelet resuelve las dos cosas.</p>
+<pre><code>kubectl describe node node-3</code></pre></section>
+<section class="st"><h3><span>Paso 7 · Solución</span>Leer el kubelet</h3>
+<p>journalctl -u kubelet muestra el motivo: una ruta de certificado equivocada, un archivo de configuración roto, el socket del runtime equivocado.</p>
+<p>La configuración está en /var/lib/kubelet/config.yaml, y las credenciales para hablar con el API server en /etc/kubernetes/kubelet.conf. Corrígelo, reinicia y mira cómo el nodo vuelve a Ready.</p>
+
+<pre><code>systemctl restart kubelet</code></pre></section>
+<section class="st"><h3><span>Paso 8 · Problema</span>El API server está caído</h3>
+<p>kubectl responde «connection refused» en el puerto 6443. Sin API server, kubectl no funciona, así que no puedes investigar con kubectl describe.</p>
+<p>Suele venir de un error en el manifiesto del static pod /etc/kubernetes/manifests/kube-apiserver.yaml: un flag equivocado, una ruta de certificado que no existe.</p>
+<p class="nt warn"><b>Atención:</b> El kubelet recrea el static pod con cada cambio del archivo. Una errata ahí tumba el API server al instante.</p></section>
+<section class="st"><h3><span>Paso 9 · Solución</span>crictl: ver los containers sin kubectl</h3>
+<p>Sin API server, vas directamente al runtime del nodo. crictl ps -a lista todos los containers, incluidos los que fallaron; crictl logs &lt;id&gt; muestra el error.</p>
+<p>Los logs también están en /var/log/pods y /var/log/containers. Corrige el manifiesto y espera a que el kubelet reinicie el static pod.</p>
+<p class="nt good"><b>Bueno saberlo:</b> Antes de editar un manifiesto, guarda una copia fuera de la carpeta manifests. Los .yaml de más que haya dentro también se convierten en pods.</p>
+<pre><code>crictl ps -a | grep kube-apiserver</code></pre></section>
+<section class="st"><h3><span>Paso 10 · Problema</span>Scheduler o controller-manager caídos</h3>
+<p>Si todos los pods nuevos se quedan en Pending sin ningún evento de scheduling, el scheduler está caído. Si escalas un Deployment y no pasa nada, sospecha del controller-manager.</p>
+<p>Los dos son también static pods. Revisa kubectl get pods -n kube-system y sus logs, y corrige el manifiesto.</p>
+<p class="nt key"><b>Idea clave:</b> Pending sin evento FailedScheduling = nadie intentó programarlo. Eso apunta al scheduler, no a los nodos.</p></section>
+<section class="st"><h3><span>Paso 11 · Resumen</span>Resumen: síntoma y dónde mirar</h3>
+<p>Memoriza la tabla. En el examen resuelve la mayoría de las tareas de troubleshooting.</p>
+
+<table><thead><tr><th>Síntoma</th><th>Primer comando</th></tr></thead><tbody><tr><td>ImagePullBackOff</td><td>describe pod (Events)</td></tr><tr><td>Pending</td><td>describe pod (FailedScheduling)</td></tr><tr><td>CrashLoopBackOff</td><td>logs --previous</td></tr><tr><td>Service mudo</td><td>get endpointslices, --show-labels</td></tr><tr><td>Nodo NotReady</td><td>systemctl status kubelet</td></tr><tr><td>kubectl refused</td><td>crictl ps -a, manifests</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=es#trouble-1">▶ Abrir la lección interactiva</a>
+<nav class="pn"><a href="../../../es/leccion/kubeadm/" rel="prev">Lección anterior: Instalar y mantener el clúster con kubeadm</a><a href="../../../es/leccion/extend/" rel="next">Lección siguiente: Extensiones: CRI, CNI, CSI, CRDs y Operators</a></nav>
+</main>
+</body>
+</html>

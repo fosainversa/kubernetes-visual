@@ -12,7 +12,7 @@
   let A = null, timer = 0, confirming = false;
   const DB = () => window.K8SQUIZ || {};
   const T = (k, m = {}) => U_(k).replace(/\{(\w+)\}/g, (_, x) => m[x] ?? '');
-  const L_ = o => o[LANG] || o.pt;
+  const L_ = o => o[LANG] || o.en || o.pt;
   const fmt = s => { s = Math.max(0, Math.round(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
   const load = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
   const save = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
@@ -54,7 +54,7 @@
  <p class="note"><a href="${Q.source}" target="_blank" rel="noopener">${esc(U_('qzSrcCur'))}</a> · <a href="${REAL.src}" target="_blank" rel="noopener">${esc(U_('qzSrcFmt'))}</a></p>
 </article>`; }).join('')}</div>
 <p class="note qznote">${esc(U_('qzNote'))}</p></section>`;
-    document.title = `${U_('qzT')} · Kubernetes Visual`;
+    document.title = `${U_('qzT')} · Ops Academy`;
   }
 
   function runner() {
@@ -105,7 +105,7 @@ ${showReview ? `<ol class="qzrev">${A.order.map(qi => { const q = Q.q[qi], t = L
       const saved = load(KEY(sub));
       A = saved && saved.order && saved.order.length === DB()[sub].q.length ? saved : null;
       if (!A) start(sub);
-      document.title = `${DB()[sub].name} · ${U_('qzT')} · Kubernetes Visual`;
+      document.title = `${DB()[sub].name} · ${U_('qzT')} · Ops Academy`;
       render(); if (!A.done) timer = setInterval(tick, 1000);
     },
     close() { QUIZ.active = false; clearInterval(timer); confirming = false; },

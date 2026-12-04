@@ -3,7 +3,10 @@
    Script clássico (não módulo): as declarações de topo são compartilhadas entre os arquivos js/*.js,
    que precisam ser carregados nesta ordem: geometry → content → renderer → ui. */
 /* ---------- language + content ---------- */
-let LANG=window.K8S_LANG||(()=>{try{const v=localStorage.getItem('k8s-lang');if(v==='pt'||v==='en')return v}catch(e){}return (navigator.language||'pt').toLowerCase().startsWith('pt')?'pt':'en'})();
+let LANG=window.K8S_LANG||(()=>{try{const v=localStorage.getItem('k8s-lang');if(v==='pt'||v==='en'||v==='es')return v}catch(e){}const n=(navigator.language||'pt').toLowerCase();return n.startsWith('pt')?'pt':n.startsWith('es')?'es':'en'})();
+/* Idiomas: pt (Brasil), en, es. LOC = locale para datas; L3 escolhe o texto do idioma ativo (es cai para en se faltar). */
+const LANGS=['pt','en','es'],LOC={pt:'pt-BR',en:'en-US',es:'es-ES'},HLANG={pt:'pt-BR',en:'en',es:'es'};
+const L3=(pt,en,es)=>LANG==='pt'?pt:LANG==='es'?(es??en):en;
 const TX=()=>window.TXT[LANG],tl=k=>(TX().lbl[k]??k),U_=k=>TX().ui[k];
 const S=window.buildScenes({node,nodes,pod,blk,cp,users,kub,SV,ING,at,tl});
 let L=[];

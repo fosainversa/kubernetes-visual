@@ -42,7 +42,7 @@
       .map(([lb, v, c]) => `<div class="met ${c || ''}"><small>${esc(lb)}</small><b>${esc(v)}</b></div>`).join('');
     $('#trkn').textContent = `${fmt(t)} / ${fmt(sim.cfg.until)}`;
     const r = $('#simr'); if (r && document.activeElement !== r) r.value = t;
-    $('#simclk').textContent = U_('simReal').replace('{t}', fmt(t)).replace('{r}', fmt(t / snap.speed)).replace('{x}', String(snap.speed).replace('.', LANG === 'pt' ? ',' : '.'));
+    $('#simclk').textContent = U_('simReal').replace('{t}', fmt(t)).replace('{r}', fmt(t / snap.speed)).replace('{x}', String(snap.speed).replace('.', LANG === 'en' ? '.' : ','));
     $('#simplay').innerHTML = snap.playing ? '⏸' : '▶'; $('#simplay').setAttribute('aria-label', U_(snap.playing ? 'pause' : 'simPlay'));
     s.nodes.forEach((n, i) => { const b = $(`#simn button[data-n="${i}"]`); b.textContent = U_(n.up ? 'simDown' : 'simUp').replace('{n}', n.name); b.classList.toggle('on', !n.up); });
     const feed = s.feed.slice(-8).reverse();
@@ -67,7 +67,7 @@
  <button type="button" class="ib" id="simplay" data-a="play">▶</button>
  <button type="button" class="ib" data-a="fwd" aria-label="${esc(U_('simFwd1'))}" title="${esc(U_('simFwd1'))}">▶|</button>
  <button type="button" class="ib" data-a="next" aria-label="${esc(U_('simNext'))}" title="${esc(U_('simNext'))}">⏭</button>
- <label>${esc(U_('simSpeed'))} <select id="simsp">${SPEEDS.map(x => `<option value="${x}"${x === 10 ? ' selected' : ''}>${String(x).replace('.', LANG === 'pt' ? ',' : '.')}×</option>`).join('')}</select></label>
+ <label>${esc(U_('simSpeed'))} <select id="simsp">${SPEEDS.map(x => `<option value="${x}"${x === 10 ? ' selected' : ''}>${String(x).replace('.', LANG === 'en' ? '.' : ',')}×</option>`).join('')}</select></label>
 </div>
 <p class="simclk" id="simclk" aria-live="off"></p>
 <div class="simn" id="simn">${NF.NODES.map((n, i) => `<button type="button" class="pop" data-n="${i}"></button>`).join('')}</div>
@@ -105,7 +105,7 @@
       $('#learn').innerHTML = U_('simGoals').split('|').map(g => `<li><i></i>${esc(g)}</li>`).join('');
       $('#exam').hidden = true;
       if (window.K8STERM) K8STERM.step({ lesson: 'sim', step: 0, title: '', cmd: null, sc: { e: [] }, lang: LANG, hostOf });
-      document.title = `${U_('simT')} · Kubernetes Visual`;
+      document.title = `${U_('simT')} · Ops Academy`;
       build(); applyUI(); last = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
     },
     close() { SIMUI.active = false; document.body.classList.remove('simmode'); cancelAnimationFrame(raf); if (off) off(); sim = null; off = null; },
