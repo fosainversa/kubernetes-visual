@@ -1,4 +1,4 @@
-/* Kubernetes Visual — js/quiz/ui.js
+/* Ops Academy — js/quiz/ui.js
    Simulados KCNA e KCSA (#quiz, #quiz/kcna, #quiz/kcsa). Carregado sob demanda pela aba “Simulados”,
    junto com data/quiz/*.js. Desenha dentro de #cert (mesma área das páginas das provas).
    Script clássico: usa $, esc, U_, LANG, CT e setView de content.js/ui.js.

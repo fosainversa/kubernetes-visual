@@ -1,4 +1,4 @@
-/* Kubernetes Visual — js/geometry.js
+/* Ops Academy — js/geometry.js
    Geometria isométrica, cores, ícones e helpers de cena (compartilhados com scenes.js).
    Script clássico (não módulo): as declarações de topo são compartilhadas entre os arquivos js/*.js,
    que precisam ser carregados nesta ordem: geometry → content → renderer → ui. */

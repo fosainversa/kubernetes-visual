@@ -20,4 +20,4 @@ createServer(async (req, res) => {
   } catch {
     res.writeHead(404, { 'Content-Type': 'text/plain' }).end('not found');
   }
-}).listen(PORT, '0.0.0.0', () => console.log(`Kubernetes Visual em http://localhost:${PORT}`));
+}).listen(PORT, '0.0.0.0', () => console.log(`Ops Academy em http://localhost:${PORT}`));

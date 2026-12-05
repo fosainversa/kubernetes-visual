@@ -1,4 +1,4 @@
-# Ambiente de desenvolvimento e testes do Kubernetes Visual.
+# Ambiente de desenvolvimento e testes da Ops Academy.
 # Base oficial do Playwright: Node.js + Chromium + dependências de sistema, tudo com versão fixa.
 # A versão da imagem precisa ser a mesma do @playwright/test no package.json.
 ARG PLAYWRIGHT_IMAGE=mcr.microsoft.com/playwright:v1.63.0-noble

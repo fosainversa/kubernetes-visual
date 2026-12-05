@@ -1,4 +1,4 @@
-/* Kubernetes Visual — js/sim/ui.js (S2)
+/* Ops Academy — js/sim/ui.js (S2)
    Tela do simulador “quando um node cai” (#sim/nodefail). Usa o motor (js/sim/engine.js),
    o modelo (js/sim/nodefail.js) e o mesmo renderizador das lições (paint).
    Carregado sob demanda por ui.js na primeira vez que alguém abre o simulador.

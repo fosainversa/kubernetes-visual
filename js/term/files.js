@@ -1,4 +1,4 @@
-/* Kubernetes Visual — js/term/files.js
+/* Ops Academy — js/term/files.js
    Arquivos YAML de exemplo, somente leitura, mostrados por ls/cat no terminal simulado.
    Carregar ANTES de js/term/engine.js. */
 (function(){
