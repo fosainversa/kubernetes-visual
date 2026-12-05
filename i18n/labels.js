@@ -1,4 +1,4 @@
-/* Kubernetes Visual — i18n/labels.js
+/* Ops Academy — i18n/labels.js
    Rótulos curtos usados dentro dos diagramas, nos três idiomas. Sempre carregado (ADR-003):
    o terminal simulado monta a cena em inglês mesmo com o site em português.
    Os textos das lições (pt.js / en.js / es.js) são carregados só para o idioma em uso. */

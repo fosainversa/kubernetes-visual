@@ -1,4 +1,4 @@
-/* Kubernetes Visual — js/term/lessons.js
+/* Ops Academy — js/term/lessons.js
    Dados do terminal simulado por lição e passo (sem lógica de interpretação).
    - LESSONS: lições que mostram o terminal.
    - OV[lição][passo|'all']: ajustes do estado derivado do diagrama.

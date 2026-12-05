@@ -1,4 +1,4 @@
-/* Kubernetes Visual — js/sim/engine.js (ADR-004)
+/* Ops Academy — js/sim/engine.js (ADR-004)
    Motor de simulação único: relógio com velocidade, pausa, passo a passo e volta no tempo.
    Sem DOM e sem relógio próprio: quem usa injeta o tempo real (advance(ms)), o que deixa tudo
    determinístico e testável. Script clássico; expõe window.K8SSIM.

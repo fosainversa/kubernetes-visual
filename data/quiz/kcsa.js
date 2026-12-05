@@ -1,4 +1,4 @@
-/* Kubernetes Visual — data/quiz/kcsa.js
+/* Ops Academy — data/quiz/kcsa.js
    Simulado KCSA: questões originais, escritas para estudo (não são questões da prova).
    Domínios e pesos: "KCSA Curriculum.pdf" (cncf/curriculum, commit f5ab45e, consultado em 28/11/2026).
    Formato da prova real: docs.linuxfoundation.org (60 questões, 90 min, 75% para passar).

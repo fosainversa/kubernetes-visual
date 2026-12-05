@@ -1,4 +1,4 @@
-/* Kubernetes Visual — js/boot.js (ADR-003)
+/* Ops Academy — js/boot.js (ADR-003)
    Carrega só os textos do idioma em uso e, depois deles, a aplicação, nesta ordem.
    Scripts clássicos inseridos com async=false executam na ordem de inserção, também em file://.
    O outro idioma é baixado só quando o usuário troca (window.K8S_loadLang). */

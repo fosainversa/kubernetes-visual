@@ -1,4 +1,4 @@
-/* Kubernetes Visual — js/ui.js
+/* Ops Academy — js/ui.js
    Interface: navegação, passos, busca, progresso, CKA/CKAD, tema, idioma, terminal e inicialização.
    Script clássico (não módulo): as declarações de topo são compartilhadas entre os arquivos js/*.js,
    que precisam ser carregados nesta ordem: geometry → content → renderer → ui. */

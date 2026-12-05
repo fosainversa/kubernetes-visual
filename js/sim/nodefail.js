@@ -1,4 +1,4 @@
-/* Kubernetes Visual — js/sim/nodefail.js (S2, usa o motor do ADR-004)
+/* Ops Academy — js/sim/nodefail.js (S2, usa o motor do ADR-004)
    Modelo do simulador “quando um node cai”: só estado e regras, sem desenho. Expõe window.K8SSIM_NODEFAIL.
 
    Regras (mesmas da lição nodefail, padrões da v1.37):

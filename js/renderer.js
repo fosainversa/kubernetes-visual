@@ -1,4 +1,4 @@
-/* Kubernetes Visual — js/renderer.js
+/* Ops Academy — js/renderer.js
    Motor de desenho: blocos, slabs, setas, pacotes, câmera e layout sem sobreposição.
    Script clássico (não módulo): as declarações de topo são compartilhadas entre os arquivos js/*.js,
    que precisam ser carregados nesta ordem: geometry → content → renderer → ui. */

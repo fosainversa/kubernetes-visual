@@ -1,4 +1,4 @@
-/* Kubernetes Visual — js/content.js
+/* Ops Academy — js/content.js
    Idioma ativo e montagem do conteúdo (lições = ordem + textos + cenas).
    Script clássico (não módulo): as declarações de topo são compartilhadas entre os arquivos js/*.js,
    que precisam ser carregados nesta ordem: geometry → content → renderer → ui. */
